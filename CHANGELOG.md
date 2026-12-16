@@ -3,7 +3,7 @@
 All notable changes to this project are documented here. Versions follow the tags on GitHub; a
 published version is never changed.
 
-## [Unreleased]
+## [0.2.0] - 2026-12-16
 
 - Updated: commands are thin; the work moved into services (`ForkService`, `SyncService`, `StatusService`,
   `TargetResolver`, `ForkInspector`) that return `Result` value objects, printed by one `Reporter`.
