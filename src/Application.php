@@ -17,6 +17,7 @@ use Se7enxweb\ForkExponential\Console\Output;
 use Se7enxweb\ForkExponential\Console\UsageException;
 use Se7enxweb\ForkExponential\GitHub\GitHubApi;
 use Se7enxweb\ForkExponential\GitHub\GitHubException;
+use Se7enxweb\ForkExponential\GitHub\RetryPolicy;
 use Se7enxweb\ForkExponential\GitHub\TokenProvider;
 use Se7enxweb\ForkExponential\Http\CurlHttpClient;
 use Se7enxweb\ForkExponential\Http\HttpClient;
@@ -31,17 +32,22 @@ final class Application
 {
     public const VERSION = '0.1.0';
 
-    private const VALUE_OPTIONS = ['target', 'group', 'exclude', 'prefix', 'suffix', 'data'];
+    private const VALUE_OPTIONS = ['target', 'group', 'exclude', 'prefix', 'suffix', 'data', 'max-wait'];
 
     /** @var callable(): ?string */
     private $tokenProvider;
 
+    /** @var callable(int): void|null */
+    private $sleeper;
+
     /**
      * @param callable(): ?string $tokenProvider
+     * @param callable(int): void|null $sleeper waits between retries; tests pass a no-op
      */
-    public function __construct(private HttpClient $http, callable $tokenProvider, private Output $output)
+    public function __construct(private HttpClient $http, callable $tokenProvider, private Output $output, ?callable $sleeper = null)
     {
         $this->tokenProvider = $tokenProvider;
+        $this->sleeper = $sleeper;
     }
 
     public static function create(): self
@@ -65,7 +71,17 @@ final class Application
             }
             $catalog = Catalog::fromFile($input->option('data') ?? Catalog::defaultPath());
             $needsToken = !in_array($input->command(), [null, 'list', 'help'], true) && !$input->flag('help');
-            $api = new GitHubApi($this->http, $needsToken ? ($this->tokenProvider)() : null);
+            $maxWait = $input->option('max-wait') ?? '300';
+            if (!ctype_digit($maxWait)) {
+                throw new UsageException('--max-wait takes a number of seconds.');
+            }
+            $api = new GitHubApi(
+                $this->http,
+                $needsToken ? ($this->tokenProvider)() : null,
+                new RetryPolicy(3, (int) $maxWait),
+                null,
+                $this->sleeper
+            );
             $commands = $this->commands($catalog, $api);
 
             $name = $input->command();
@@ -155,6 +171,7 @@ final class Application
         $this->output->line('  --dry-run      show what would happen, change nothing');
         $this->output->line('  --json         machine-readable output');
         $this->output->line('  --data=<file>  another repository list (default: the bundled data/official-repos.json)');
+        $this->output->line('  --max-wait=<s> longest wait for a GitHub rate limit reset (default 300 seconds)');
         $this->output->line('  --help         help for a command; --version');
         $this->output->line();
         $this->output->line('Authentication: GITHUB_TOKEN, GH_TOKEN or the gh CLI (`gh auth token`).');

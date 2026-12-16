@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Se7enxweb\ForkExponential\Tests\Support;
 
 use Se7enxweb\ForkExponential\Http\HttpClient;
+use Se7enxweb\ForkExponential\Http\HttpException;
 use Se7enxweb\ForkExponential\Http\Response;
 
 /**
@@ -15,6 +16,9 @@ final class FakeHttpClient implements HttpClient
 {
     /** @var array<string, list<Response>> */
     private array $responses = [];
+
+    /** @var array<string, int> */
+    private array $failures = [];
 
     /** @var list<array{method: string, url: string, headers: array<string, string>, body: ?string}> */
     public array $requests = [];
@@ -36,11 +40,25 @@ final class FakeHttpClient implements HttpClient
         return $this;
     }
 
+    /**
+     * The next request for "METHOD /path" fails with a network error.
+     */
+    public function failNext(string $method, string $path): self
+    {
+        $this->failures[$method . ' ' . $path] = ($this->failures[$method . ' ' . $path] ?? 0) + 1;
+
+        return $this;
+    }
+
     public function request(string $method, string $url, array $headers = [], ?string $body = null): Response
     {
         $this->requests[] = ['method' => $method, 'url' => $url, 'headers' => $headers, 'body' => $body];
         $path = (string) parse_url($url, PHP_URL_PATH);
         $key = $method . ' ' . $path;
+        if (($this->failures[$key] ?? 0) > 0) {
+            $this->failures[$key]--;
+            throw new HttpException('connection reset');
+        }
         if (!isset($this->responses[$key]) || $this->responses[$key] === []) {
             return new Response(404, [], '{"message":"Not Found"}');
         }
