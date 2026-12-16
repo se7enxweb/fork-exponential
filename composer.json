@@ -1,0 +1,48 @@
+{
+    "name": "se7enxweb/fork-exponential",
+    "description": "Fork the official Exponential repositories into a GitHub organization or user account, keep the forks in sync and report how far they are from upstream.",
+    "type": "library",
+    "keywords": ["exponential", "github", "fork", "cli", "cms"],
+    "homepage": "https://github.com/se7enxweb/fork-exponential",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "7x",
+            "email": "partners@se7enx.com",
+            "homepage": "https://se7enx.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/se7enxweb/fork-exponential/issues",
+        "source": "https://github.com/se7enxweb/fork-exponential"
+    },
+    "require": {
+        "php": "^8.0",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6 || ^10.5 || ^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Se7enxweb\\ForkExponential\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Se7enxweb\\ForkExponential\\Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/fork-exponential"
+    ],
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "docs": "php tools/render-docs.php",
+        "docs-check": "php tools/render-docs.php --check"
+    }
+}

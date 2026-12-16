@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+          extensions: curl, json, phar
+          ini-values: phar.readonly=0
+          coverage: none
+      - run: composer update --prefer-dist --no-progress
+      - run: vendor/bin/phpunit
+      - name: The tag matches Application::VERSION
+        run: |
+          version=$(php -r 'require "src/autoload.php"; echo Se7enxweb\ForkExponential\Application::VERSION;')
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "FAIL: tag $GITHUB_REF_NAME, code says $version"; exit 1; }
+      - name: Build the PHAR
+        run: |
+          php tools/build-phar.php build/fork-exponential.phar
+          php build/fork-exponential.phar --version
+          (cd build && sha256sum fork-exponential.phar > fork-exponential.phar.sha256)
+      - name: Release notes from CHANGELOG.md
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          awk -v v="$version" '$0 ~ "^## \\[" v "\\]" {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > build/notes.md
+          test -s build/notes.md || { echo "FAIL: no CHANGELOG.md section for $version"; exit 1; }
+      - name: Create the release with its assets in one step
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            build/fork-exponential.phar build/fork-exponential.phar.sha256 \
+            --title "fork-exponential $GITHUB_REF_NAME" --notes-file build/notes.md --verify-tag

@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes to this project are documented here. Versions follow the tags on GitHub; a
+published version is never changed.
+
+## [0.1.0] - 2026-12-16
+
+- Added: `list`, `fork`, `sync` and `status` commands, with `--dry-run` and `--json` on every command.
+- Added: the official repository list `data/official-repos.json` (208 public repositories in nine groups) and
+  its generated rendering `docs/official-repositories.md`, checked for drift in CI.
+- Added: fork into an organization or your own account through the GitHub forks API (`organization`,
+  `name`, `default_branch_only`); existing forks are detected and skipped.
+- Added: sync through the merge-upstream API and ahead/behind status through the compare API.
+- Added: retries on server errors and waits on GitHub rate limits.
+- Added: token from `GITHUB_TOKEN`, `GH_TOKEN` or the `gh` CLI; never printed.
+- Added: single-file PHAR in every GitHub release.

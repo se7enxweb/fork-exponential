@@ -1,0 +1,20 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Se7enxweb\ForkExponential\Application;
+
+$autoloaded = false;
+foreach ([__DIR__ . '/../vendor/autoload.php', __DIR__ . '/../../../autoload.php'] as $autoload) {
+    if (is_file($autoload)) {
+        require $autoload;
+        $autoloaded = true;
+        break;
+    }
+}
+if (!$autoloaded) {
+    require __DIR__ . '/../src/autoload.php';
+}
+
+exit(Application::create()->run($argv));
