@@ -217,6 +217,8 @@ final class GitHubApi
                 return $response;
             }
             ($this->sleeper)($wait);
+            // The wait above already covered any reset; do not wait for it twice.
+            $this->rateLimit = null;
             $attempt++;
         }
     }
