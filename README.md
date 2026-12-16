@@ -80,6 +80,14 @@ limit is used up the tool waits for the reset, up to `--max-wait`. Network error
 only: a fork request that may have reached GitHub is never sent twice. Reads are conditional (ETag), and
 GitHub does not count a `304 Not Modified` answer against the rate limit.
 
+**Speed.** Reads run concurrently: `fork`, `sync` and `status` look up every fork at once, and `status`
+fetches all comparisons at once (`--concurrency=<n>`, 1 to 32, default 8). Writes (creating a fork,
+merging upstream) always run one at a time, as GitHub asks of API clients. Answers that carry an ETag
+are kept in `$XDG_CACHE_HOME/fork-exponential` (or `~/.cache/fork-exponential`, readable only by you);
+they are never used without asking GitHub first, so they cannot go stale, but an unchanged answer
+(`304`) does not count against the rate limit. Only the URL, the ETag, the content type and the public
+response body are stored, never a token. `--no-cache` turns the cache off.
+
 **Output and exit codes.** Every repository gets one line: `PASS`, `SKIP` (already forked, or no fork to
 sync), `DRY` (dry run) or `FAIL`, followed by a `PASS:`/`FAIL:` summary line.
 

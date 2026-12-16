@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Se7enxweb\ForkExponential\GitHub;
 
 use Se7enxweb\ForkExponential\Application;
+use Se7enxweb\ForkExponential\Http\ConcurrentHttpClient;
 use Se7enxweb\ForkExponential\Http\EtagCache;
 use Se7enxweb\ForkExponential\Http\HttpClient;
 use Se7enxweb\ForkExponential\Http\HttpException;
@@ -27,6 +28,9 @@ final class GitHubApi
     private EtagCache $etags;
 
     private ?RateLimit $rateLimit = null;
+
+    /** @var array<string, Response> answers fetched ahead by prefetch(), used once */
+    private array $prefetched = [];
 
     /**
      * @param callable(int): void|null $sleeper receives seconds to wait; tests pass a recorder
@@ -64,7 +68,7 @@ final class GitHubApi
      */
     public function getRepository(string $owner, string $name): ?array
     {
-        $response = $this->send('GET', sprintf('/repos/%s/%s', rawurlencode($owner), rawurlencode($name)));
+        $response = $this->send('GET', self::repositoryPath($owner, $name));
         if ($response->status() === 404) {
             return null;
         }
@@ -151,23 +155,94 @@ final class GitHubApi
      */
     public function compare(string $owner, string $name, string $base, string $headOwner, string $head): array
     {
-        $response = $this->send('GET', sprintf(
-            '/repos/%s/%s/compare/%s...%s:%s',
-            rawurlencode($owner),
-            rawurlencode($name),
-            rawurlencode($base),
-            rawurlencode($headOwner),
-            rawurlencode($head)
-        ));
+        $response = $this->send('GET', self::comparePath($owner, $name, $base, $headOwner, $head));
         $this->assertSuccess($response, 'compare ' . $owner . '/' . $name);
 
         return $response->json();
     }
 
     /**
+     * Reads the given repositories concurrently, so the per-repository steps that
+     * follow find the answers ready. Does nothing on a transport without concurrency.
+     *
+     * @param list<array{0: string, 1: string}> $repositories [owner, name] pairs
+     */
+    public function prefetchRepositories(array $repositories, int $concurrency): void
+    {
+        $paths = [];
+        foreach ($repositories as [$owner, $name]) {
+            $paths[] = self::repositoryPath($owner, $name);
+        }
+        $this->prefetch($paths, $concurrency);
+    }
+
+    /**
+     * @param list<array{0: string, 1: string, 2: string, 3: string, 4: string}> $comparisons
+     *        [owner, name, base, head owner, head] as for compare()
+     */
+    public function prefetchComparisons(array $comparisons, int $concurrency): void
+    {
+        $paths = [];
+        foreach ($comparisons as [$owner, $name, $base, $headOwner, $head]) {
+            $paths[] = self::comparePath($owner, $name, $base, $headOwner, $head);
+        }
+        $this->prefetch($paths, $concurrency);
+    }
+
+    /**
+     * Only final answers are kept (200, 304 with a cached body, 404). Anything that
+     * would need a retry is left out, and the normal path fetches it again with
+     * the full retry policy. Writes are never sent concurrently.
+     *
+     * @param list<string> $paths
+     */
+    private function prefetch(array $paths, int $concurrency): void
+    {
+        if ($concurrency < 2 || count($paths) < 2 || !$this->http instanceof ConcurrentHttpClient) {
+            return;
+        }
+        $requests = [];
+        $cached = [];
+        foreach ($paths as $i => $path) {
+            [$requests[$i], $cached[$i]] = $this->conditional($this->buildRequest('GET', $path, null));
+        }
+        $this->waitForExhaustedLimit();
+        foreach ($this->http->requestMany($requests, $concurrency) as $i => $response) {
+            if ($response instanceof HttpException) {
+                continue;
+            }
+            $this->rateLimit = RateLimit::fromResponse($response) ?? $this->rateLimit;
+            $url = $requests[$i]->url();
+            if ($response->status() === 304 && $cached[$i] !== null) {
+                $this->prefetched[$url] = $cached[$i];
+            } elseif ($response->status() === 200 || $response->status() === 404) {
+                $this->prefetched[$url] = $response;
+                $this->remember($requests[$i], $response);
+            }
+        }
+    }
+
+    private static function repositoryPath(string $owner, string $name): string
+    {
+        return sprintf('/repos/%s/%s', rawurlencode($owner), rawurlencode($name));
+    }
+
+    private static function comparePath(string $owner, string $name, string $base, string $headOwner, string $head): string
+    {
+        return sprintf(
+            '/repos/%s/%s/compare/%s...%s:%s',
+            rawurlencode($owner),
+            rawurlencode($name),
+            rawurlencode($base),
+            rawurlencode($headOwner),
+            rawurlencode($head)
+        );
+    }
+
+    /**
      * @param array<mixed>|null $payload
      */
-    private function send(string $method, string $path, ?array $payload = null): Response
+    private function buildRequest(string $method, string $path, ?array $payload): Request
     {
         $headers = [
             'Accept' => 'application/vnd.github+json',
@@ -182,13 +257,41 @@ final class GitHubApi
             $headers['Content-Type'] = 'application/json';
             $body = json_encode($payload, JSON_THROW_ON_ERROR);
         }
-        $request = new Request($method, $this->baseUrl . $path, $headers, $body);
 
+        return new Request($method, $this->baseUrl . $path, $headers, $body);
+    }
+
+    /**
+     * @return array{0: Request, 1: Response|null} the request with If-None-Match, and the cached answer
+     */
+    private function conditional(Request $request): array
+    {
         $cached = $request->isRead() ? $this->etags->get($request->url()) : null;
         $etag = $cached !== null ? $cached->header('etag') : null;
-        if ($etag !== null) {
-            $request = $request->withHeader('If-None-Match', $etag);
+
+        return [$etag !== null ? $request->withHeader('If-None-Match', $etag) : $request, $etag !== null ? $cached : null];
+    }
+
+    private function remember(Request $request, Response $response): void
+    {
+        if ($request->isRead() && $response->status() === 200 && $response->header('etag') !== null) {
+            $this->etags->put($request->url(), $response);
         }
+    }
+
+    /**
+     * @param array<mixed>|null $payload
+     */
+    private function send(string $method, string $path, ?array $payload = null): Response
+    {
+        $request = $this->buildRequest($method, $path, $payload);
+        if ($request->isRead() && isset($this->prefetched[$request->url()])) {
+            $response = $this->prefetched[$request->url()];
+            unset($this->prefetched[$request->url()]);
+
+            return $response;
+        }
+        [$request, $cached] = $this->conditional($request);
 
         $attempt = 0;
         while (true) {
@@ -210,9 +313,7 @@ final class GitHubApi
             }
             $wait = $this->retry->delayAfterResponse($response, $attempt);
             if ($wait === null) {
-                if ($request->isRead() && $response->status() === 200 && $response->header('etag') !== null) {
-                    $this->etags->put($request->url(), $response);
-                }
+                $this->remember($request, $response);
 
                 return $response;
             }

@@ -20,8 +20,10 @@ use Se7enxweb\ForkExponential\GitHub\GitHubApi;
 use Se7enxweb\ForkExponential\GitHub\RetryPolicy;
 use Se7enxweb\ForkExponential\GitHub\TokenProvider;
 use Se7enxweb\ForkExponential\Http\CurlHttpClient;
+use Se7enxweb\ForkExponential\Http\FileEtagCache;
 use Se7enxweb\ForkExponential\Http\HttpClient;
 use Se7enxweb\ForkExponential\Http\LoggingHttpClient;
+use Se7enxweb\ForkExponential\Http\MemoryEtagCache;
 use Se7enxweb\ForkExponential\Service\ForkInspector;
 use Se7enxweb\ForkExponential\Service\ForkService;
 use Se7enxweb\ForkExponential\Service\StatusService;
@@ -32,9 +34,9 @@ final class Application
 {
     public const VERSION = '0.2.0';
 
-    private const VALUE_OPTIONS = ['target', 'group', 'exclude', 'prefix', 'suffix', 'data', 'max-wait', 'log-file'];
+    private const VALUE_OPTIONS = ['target', 'group', 'exclude', 'prefix', 'suffix', 'data', 'max-wait', 'log-file', 'concurrency'];
 
-    private const GLOBAL_OPTIONS = ['data', 'max-wait', 'help', 'version', 'json', 'verbose', 'debug', 'quiet', 'log-file'];
+    private const GLOBAL_OPTIONS = ['data', 'max-wait', 'help', 'version', 'json', 'verbose', 'debug', 'quiet', 'log-file', 'no-cache'];
 
     /** @var callable(): ?string */
     private $tokenProvider;
@@ -47,9 +49,15 @@ final class Application
     /**
      * @param callable(): ?string $tokenProvider
      * @param callable(int): void|null $sleeper waits between retries; tests pass a no-op
+     * @param string|null $cacheDirectory where ETag answers are kept between runs; null keeps them in memory
      */
-    public function __construct(private HttpClient $http, callable $tokenProvider, private Output $output, ?callable $sleeper = null)
-    {
+    public function __construct(
+        private HttpClient $http,
+        callable $tokenProvider,
+        private Output $output,
+        ?callable $sleeper = null,
+        private ?string $cacheDirectory = null
+    ) {
         $this->tokenProvider = $tokenProvider;
         $this->sleeper = $sleeper;
         $this->redactor = new Redactor();
@@ -57,7 +65,7 @@ final class Application
 
     public static function create(): self
     {
-        return new self(new CurlHttpClient(), [new TokenProvider(), 'resolve'], new Output());
+        return new self(new CurlHttpClient(), [new TokenProvider(), 'resolve'], new Output(), null, FileEtagCache::defaultDirectory());
     }
 
     /**
@@ -110,7 +118,10 @@ final class Application
         if (!ctype_digit($maxWait)) {
             throw new UsageException('--max-wait takes a number of seconds.');
         }
-        $api = new GitHubApi(new LoggingHttpClient($this->http, $logger), $token, new RetryPolicy(3, (int) $maxWait), null, $this->sleeper);
+        $cache = $this->cacheDirectory !== null && !$input->flag('no-cache')
+            ? new FileEtagCache($this->cacheDirectory)
+            : new MemoryEtagCache();
+        $api = new GitHubApi(new LoggingHttpClient($this->http, $logger), $token, new RetryPolicy(3, (int) $maxWait), $cache, $this->sleeper);
         $commands = $this->commands($catalog, $api, $dataFile);
 
         if ($name === null || $name === 'help') {
@@ -227,6 +238,8 @@ final class Application
         $this->output->line('  --max-wait=<s>    longest wait for a GitHub rate limit reset (default 300 seconds)');
         $this->output->line('  -q, --quiet       errors only; -v, --verbose: progress; -vv, --debug: every request');
         $this->output->line('  --log-file=<file> append every message as a JSON line');
+        $this->output->line('  --concurrency=<n> parallel reads for fork, sync and status (1-32, default 8)');
+        $this->output->line('  --no-cache        do not keep GitHub answers between runs');
         $this->output->line('  -h, --help        help for a command; --version');
         $this->output->line();
         $this->output->line('Authentication: GITHUB_TOKEN, GH_TOKEN or the gh CLI (`gh auth token`).');
