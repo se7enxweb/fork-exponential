@@ -18,11 +18,22 @@ final class TargetResolver
     {
     }
 
+    /**
+     * For sync and status: any account that holds forks, no type check needed.
+     */
+    public function resolveForReading(string $login): Target
+    {
+        self::assertLogin($login);
+
+        return $this->api->hasToken() ? Target::account($login) : Target::unverified($login);
+    }
+
+    /**
+     * For fork: the account must be the user's own or an organization.
+     */
     public function resolve(string $login): Target
     {
-        if (!preg_match('/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/', $login)) {
-            throw new UsageException(sprintf('"%s" is not a valid GitHub login.', $login));
-        }
+        self::assertLogin($login);
         if (!$this->api->hasToken()) {
             return Target::unverified($login);
         }
@@ -43,5 +54,12 @@ final class TargetResolver
         }
 
         return Target::organization((string) ($account['login'] ?? $login));
+    }
+
+    private static function assertLogin(string $login): void
+    {
+        if (!preg_match('/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/', $login)) {
+            throw new UsageException(sprintf('"%s" is not a valid GitHub login.', $login));
+        }
     }
 }

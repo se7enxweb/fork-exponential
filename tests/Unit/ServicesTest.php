@@ -57,6 +57,8 @@ final class ServicesTest extends TestCase
         self::assertNull($resolver->resolve('me')->organizationParameter());
         self::assertSame('acme', $resolver->resolve('acme')->organizationParameter());
         self::assertFalse((new TargetResolver(new GitHubApi($http, null)))->resolve('acme')->isVerified());
+        self::assertTrue($resolver->resolveForReading('someone-else')->isVerified());
+        self::assertCount(3, $http->requests);
 
         $this->expectException(UsageException::class);
         $resolver->resolve('-bad');

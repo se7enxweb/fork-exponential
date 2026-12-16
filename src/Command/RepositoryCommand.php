@@ -43,7 +43,7 @@ abstract class RepositoryCommand implements Command
         if (!$this->api->hasToken() && (!$input->flag('dry-run') || !$this->worksWithoutToken())) {
             throw new AuthenticationRequired();
         }
-        $target = $this->targets->resolve($login);
+        $target = $this->resolveTarget($login);
 
         $reporter = new Reporter($this->output, $input->flag('json'));
         foreach ($repositories as $repository) {
@@ -51,6 +51,11 @@ abstract class RepositoryCommand implements Command
         }
 
         return $reporter->finish($this->name(), $input->flag('dry-run'));
+    }
+
+    protected function resolveTarget(string $login): Target
+    {
+        return $this->targets->resolveForReading($login);
     }
 
     /**

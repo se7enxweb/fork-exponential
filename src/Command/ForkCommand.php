@@ -36,6 +36,11 @@ final class ForkCommand extends RepositoryCommand
         return 'fork --target=<login> ' . self::SELECTION_USAGE . ' [--default-branch-only] [--dry-run] [--json]';
     }
 
+    protected function resolveTarget(string $login): Target
+    {
+        return $this->targets->resolve($login);
+    }
+
     protected function process(Repository $repository, Target $target, string $forkName, Input $input): Result
     {
         return $this->service->fork($repository, $target, $forkName, $input->flag('dry-run'), $input->flag('default-branch-only'));

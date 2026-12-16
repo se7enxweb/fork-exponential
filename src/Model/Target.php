@@ -9,8 +9,16 @@ namespace Se7enxweb\ForkExponential\Model;
  */
 final class Target
 {
-    private function __construct(private string $login, private ?bool $organization)
+    private function __construct(private string $login, private ?bool $organization, private bool $verified = true)
     {
+    }
+
+    /**
+     * An existing account of either type, for commands that only read or sync forks there.
+     */
+    public static function account(string $login): self
+    {
+        return new self($login, null);
     }
 
     public static function organization(string $login): self
@@ -28,7 +36,7 @@ final class Target
      */
     public static function unverified(string $login): self
     {
-        return new self($login, null);
+        return new self($login, null, false);
     }
 
     public function login(): string
@@ -38,7 +46,7 @@ final class Target
 
     public function isVerified(): bool
     {
-        return $this->organization !== null;
+        return $this->verified;
     }
 
     /**
