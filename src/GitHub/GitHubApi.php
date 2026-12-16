@@ -4,12 +4,17 @@ declare(strict_types=1);
 
 namespace Se7enxweb\ForkExponential\GitHub;
 
+use Se7enxweb\ForkExponential\Application;
+use Se7enxweb\ForkExponential\Http\EtagCache;
 use Se7enxweb\ForkExponential\Http\HttpClient;
+use Se7enxweb\ForkExponential\Http\HttpException;
+use Se7enxweb\ForkExponential\Http\MemoryEtagCache;
+use Se7enxweb\ForkExponential\Http\Request;
 use Se7enxweb\ForkExponential\Http\Response;
 
 /**
- * The few GitHub REST calls the tool needs, with retries on server errors and
- * waits on rate limits. The token is only ever put in the Authorization header;
+ * The few GitHub REST calls the tool needs. Retries and rate-limit waits follow
+ * RetryPolicy; reads are conditional (ETag) so repeated checks cost no quota. The token is only ever put in the Authorization header;
  * it never appears in an exception message or in output.
  */
 final class GitHubApi
@@ -17,20 +22,36 @@ final class GitHubApi
     /** @var callable(int): void */
     private $sleeper;
 
+    private RetryPolicy $retry;
+
+    private EtagCache $etags;
+
+    private ?RateLimit $rateLimit = null;
+
     /**
      * @param callable(int): void|null $sleeper receives seconds to wait; tests pass a recorder
      */
     public function __construct(
         private HttpClient $http,
         private ?string $token,
-        private string $baseUrl = 'https://api.github.com',
-        private int $maxRetries = 3,
-        private int $maxRateLimitWait = 300,
-        ?callable $sleeper = null
+        ?RetryPolicy $retry = null,
+        ?EtagCache $etags = null,
+        ?callable $sleeper = null,
+        private string $baseUrl = 'https://api.github.com'
     ) {
+        $this->retry = $retry ?? new RetryPolicy();
+        $this->etags = $etags ?? new MemoryEtagCache();
         $this->sleeper = $sleeper ?? static function (int $seconds): void {
             sleep($seconds);
         };
+    }
+
+    /**
+     * The rate limit reported by the last response, if any.
+     */
+    public function rateLimit(): ?RateLimit
+    {
+        return $this->rateLimit;
     }
 
     public function hasToken(): bool
@@ -151,7 +172,7 @@ final class GitHubApi
         $headers = [
             'Accept' => 'application/vnd.github+json',
             'X-GitHub-Api-Version' => '2022-11-28',
-            'User-Agent' => 'fork-exponential',
+            'User-Agent' => 'fork-exponential/' . Application::VERSION,
         ];
         if ($this->hasToken()) {
             $headers['Authorization'] = 'Bearer ' . $this->token;
@@ -161,51 +182,58 @@ final class GitHubApi
             $headers['Content-Type'] = 'application/json';
             $body = json_encode($payload, JSON_THROW_ON_ERROR);
         }
+        $request = new Request($method, $this->baseUrl . $path, $headers, $body);
+
+        $cached = $request->isRead() ? $this->etags->get($request->url()) : null;
+        $etag = $cached !== null ? $cached->header('etag') : null;
+        if ($etag !== null) {
+            $request = $request->withHeader('If-None-Match', $etag);
+        }
 
         $attempt = 0;
         while (true) {
-            $response = $this->http->request($method, $this->baseUrl . $path, $headers, $body);
-            $wait = $this->retryDelay($response, $attempt);
-            if ($wait === null || $attempt >= $this->maxRetries) {
+            $this->waitForExhaustedLimit();
+            try {
+                $response = $this->http->request($request->method(), $request->url(), $request->headers(), $request->body());
+            } catch (HttpException $e) {
+                $wait = $this->retry->delayAfterNetworkError($request, $attempt);
+                if ($wait === null) {
+                    throw $e;
+                }
+                ($this->sleeper)($wait);
+                $attempt++;
+                continue;
+            }
+            $this->rateLimit = RateLimit::fromResponse($response) ?? $this->rateLimit;
+            if ($response->status() === 304 && $cached !== null) {
+                return $cached;
+            }
+            $wait = $this->retry->delayAfterResponse($response, $attempt);
+            if ($wait === null) {
+                if ($request->isRead() && $response->status() === 200 && $response->header('etag') !== null) {
+                    $this->etags->put($request->url(), $response);
+                }
+
                 return $response;
             }
             ($this->sleeper)($wait);
+            // The wait above already covered any reset; do not wait for it twice.
+            $this->rateLimit = null;
             $attempt++;
         }
     }
 
     /**
-     * Seconds to wait before retrying, or null when the response is final.
+     * When the last response said the window is used up, wait for the reset
+     * instead of spending a request on a certain 403.
      */
-    private function retryDelay(Response $response, int $attempt): ?int
+    private function waitForExhaustedLimit(): void
     {
-        $status = $response->status();
-        if ($status === 403 || $status === 429) {
-            $retryAfter = $response->header('retry-after');
-            if ($retryAfter !== null && ctype_digit($retryAfter)) {
-                return min((int) $retryAfter, $this->maxRateLimitWait);
-            }
-            if ($response->header('x-ratelimit-remaining') === '0') {
-                $reset = (int) ($response->header('x-ratelimit-reset') ?? '0');
-                $wait = max(1, $reset - time() + 1);
-                if ($wait > $this->maxRateLimitWait) {
-                    throw new GitHubException(sprintf(
-                        'GitHub rate limit exhausted; it resets in %d seconds (more than the %d second limit).',
-                        $wait,
-                        $this->maxRateLimitWait
-                    ), $status);
-                }
-
-                return $wait;
-            }
-
-            return null;
+        $wait = $this->retry->delayBeforeRequest($this->rateLimit);
+        if ($wait !== null) {
+            ($this->sleeper)($wait);
+            $this->rateLimit = null;
         }
-        if ($status >= 500) {
-            return 2 ** $attempt;
-        }
-
-        return null;
     }
 
     private function assertSuccess(Response $response, string $action): void

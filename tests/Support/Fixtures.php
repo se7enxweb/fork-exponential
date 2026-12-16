@@ -52,7 +52,8 @@ final class Fixtures
         $out = fopen('php://memory', 'w+');
         $err = fopen('php://memory', 'w+');
         assert(is_resource($out) && is_resource($err));
-        $app = new Application($http, static fn () => $token, new Output($out, $err));
+        $app = new Application($http, static fn () => $token, new Output($out, $err), static function (): void {
+        });
         $code = $app->run(array_merge(['fork-exponential'], $args, ['--data=' . self::catalogFile()]));
         rewind($out);
         rewind($err);

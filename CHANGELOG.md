@@ -7,6 +7,10 @@ published version is never changed.
 
 - Updated: commands are thin; the work moved into services (`ForkService`, `SyncService`, `StatusService`,
   `TargetResolver`, `ForkInspector`) that return `Result` value objects, printed by one `Reporter`.
+- Updated: the HTTP layer retries with exponential backoff and jitter (`RetryPolicy`), honors `Retry-After` on
+  secondary rate limits, waits for the reset of an exhausted primary limit (bounded by the new `--max-wait`),
+  retries network errors on reads only, and sends conditional requests (ETag) so repeated reads cost no quota.
+- Updated: curl asks for compressed responses and HTTP/2, only speaks HTTP(S), and sends a versioned User-Agent.
 - Updated: the token class is now `GitHub\TokenProvider`; exit codes live in `ExitCode`.
 
 ## [0.1.0] - 2026-12-16

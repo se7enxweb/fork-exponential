@@ -70,6 +70,14 @@ forking everything has to be asked for with `--all`.
   check which forks already exist).
 - `--json`: one JSON document on standard output, for scripts.
 - `--data=<file>`: use another repository list in the same format.
+- `--max-wait=<seconds>`: the longest the tool waits for a GitHub rate limit to reset (default 300). A longer
+  wait fails the run instead of hanging.
+
+**Rate limits and retries.** Server errors (5xx) and HTTP 429 are retried three times with exponential
+backoff and jitter; a `Retry-After` header (GitHub's secondary rate limit) is honored; when the primary
+limit is used up the tool waits for the reset, up to `--max-wait`. Network errors are retried for reads
+only: a fork request that may have reached GitHub is never sent twice. Reads are conditional (ETag), and
+GitHub does not count a `304 Not Modified` answer against the rate limit.
 
 **Output and exit codes.** Every repository gets one line: `PASS`, `SKIP` (already forked, or no fork to
 sync), `DRY` (dry run) or `FAIL`, followed by a `PASS:`/`FAIL:` summary line.
