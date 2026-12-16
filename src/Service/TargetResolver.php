@@ -6,6 +6,8 @@ namespace Se7enxweb\ForkExponential\Service;
 
 use Se7enxweb\ForkExponential\Console\UsageException;
 use Se7enxweb\ForkExponential\GitHub\GitHubApi;
+use Se7enxweb\ForkExponential\GitHub\InsufficientScopes;
+use Se7enxweb\ForkExponential\GitHub\TokenCheck;
 use Se7enxweb\ForkExponential\Model\Target;
 
 /**
@@ -37,7 +39,12 @@ final class TargetResolver
         if (!$this->api->hasToken()) {
             return Target::unverified($login);
         }
-        $me = (string) ($this->api->getAuthenticatedUser()['login'] ?? '');
+        [$user, $scopes] = $this->api->getAuthenticatedUserAndScopes();
+        $check = TokenCheck::scopes($scopes);
+        if ($check[1] === 'fail') {
+            throw new InsufficientScopes('The GitHub token cannot fork: ' . $check[2] . '. Run `fork-exponential doctor` for details.');
+        }
+        $me = (string) ($user['login'] ?? '');
         if (strcasecmp($me, $login) === 0) {
             return Target::user($me);
         }

@@ -99,6 +99,9 @@ final class CurlHttpClient implements ConcurrentHttpClient
             CURLOPT_ENCODING => '',
             CURLOPT_HTTP_VERSION => defined('CURL_HTTP_VERSION_2TLS') ? CURL_HTTP_VERSION_2TLS : CURL_HTTP_VERSION_1_1,
             CURLOPT_PROTOCOLS => CURLPROTO_HTTPS | CURLPROTO_HTTP,
+            CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS,
+            CURLOPT_SSL_VERIFYPEER => true,
+            CURLOPT_SSL_VERIFYHOST => 2,
             CURLOPT_HEADERFUNCTION => function ($ch, string $line) use ($id): int {
                 $parts = explode(':', $line, 2);
                 if (count($parts) === 2) {

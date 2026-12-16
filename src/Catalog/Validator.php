@@ -117,6 +117,8 @@ final class Validator
         $description = $entry['description'] ?? null;
         if (!is_string($description) || $description === '' || mb_strlen($description) > 400) {
             $errors[] = '/description: must be 1 to 400 characters';
+        } elseif (preg_match('/[\x00-\x1F\x7F]/', $description)) {
+            $errors[] = '/description: must not contain control characters';
         }
         if (!is_string($entry['default_branch'] ?? null) || !preg_match(self::BRANCH, $entry['default_branch'])) {
             $errors[] = '/default_branch: must be a branch name';

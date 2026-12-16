@@ -30,7 +30,7 @@
             "properties": {
                 "name": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,100}$"},
                 "group": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
-                "description": {"type": "string", "minLength": 1, "maxLength": 400},
+                "description": {"type": "string", "minLength": 1, "maxLength": 400, "pattern": "^[^\\x00-\\x1f\\x7f]*$"},
                 "default_branch": {"type": "string", "pattern": "^[^\\s~^:?*\\[\\\\]{1,255}$"},
                 "required": {"type": "boolean", "description": "A working Exponential installation needs this repository."},
                 "license": {"type": ["string", "null"], "description": "SPDX identifier as GitHub detects it, \"other\" when GitHub cannot tell, null without a license file."},

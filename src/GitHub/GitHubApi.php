@@ -89,6 +89,19 @@ final class GitHubApi
     }
 
     /**
+     * The authenticated user and the token's scopes (X-OAuth-Scopes; null when GitHub sends none).
+     *
+     * @return array{0: array<mixed>, 1: list<string>|null}
+     */
+    public function getAuthenticatedUserAndScopes(): array
+    {
+        $response = $this->send('GET', '/user');
+        $this->assertSuccess($response, 'read the authenticated user');
+
+        return [$response->json(), TokenCheck::parseScopes($response->header('x-oauth-scopes'))];
+    }
+
+    /**
      * @return array<mixed>|null null when the account does not exist
      */
     public function getAccount(string $login): ?array

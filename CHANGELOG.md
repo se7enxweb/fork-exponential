@@ -17,6 +17,15 @@ published version is never changed.
   that is already current costs no write.
 - Added: GitLab tokens from `GITLAB_TOKEN` (target), `GITLAB_SOURCE_TOKEN` (source) or `glab`; Gitea and
   Forgejo tokens from `GITEA_TOKEN` and `FORGEJO_TOKEN`. Every token only goes to its own host, also for git.
+- Added: `doctor` command: PHP, curl, git, token kind, account, scopes and remaining rate limit, never the token.
+- Added: `fork` checks the token's scopes before changing anything and stops with exit code 3 when a classic
+  token has neither `public_repo` nor `repo`.
+- Added: documentation site in `docs/` (installation, usage, authentication, repository list, forges,
+  automation, security, troubleshooting, development) and `SECURITY.md`.
+- Updated: messages quoting API answers and descriptions in repository lists can no longer carry terminal
+  control sequences; log files are created with private permissions; curl verifies certificates explicitly
+  and never redirects to a non-HTTPS address.
+- Updated: PHPStan level 8.
 
 ## [0.3.0] - 2026-12-16
 

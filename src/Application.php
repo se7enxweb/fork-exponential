@@ -7,6 +7,7 @@ namespace Se7enxweb\ForkExponential;
 use Se7enxweb\ForkExponential\Catalog\Catalog;
 use Se7enxweb\ForkExponential\Command\Command;
 use Se7enxweb\ForkExponential\Command\CompletionCommand;
+use Se7enxweb\ForkExponential\Command\DoctorCommand;
 use Se7enxweb\ForkExponential\Command\ForkCommand;
 use Se7enxweb\ForkExponential\Command\ListCommand;
 use Se7enxweb\ForkExponential\Command\StatusCommand;
@@ -183,7 +184,7 @@ final class Application
         $http = new LoggingHttpClient($this->http, $logger);
         $retry = new RetryPolicy(3, (int) $maxWait);
         $api = new GitHubApi($http, $token, $retry, $cache, $this->sleeper);
-        $commands = $this->commands($catalog, $api, $dataFile, $this->forges($api, $http, $retry, $token));
+        $commands = $this->commands($catalog, $api, $token, $dataFile, $this->forges($api, $http, $retry, $token));
 
         if ($name === null || $name === 'help') {
             return $this->help($commands, $input->arguments()[0] ?? null);
@@ -220,7 +221,11 @@ final class Application
         $file = null;
         $path = $input->option('log-file');
         if ($path !== null) {
+            $existed = is_file($path);
             $file = @fopen($path, 'a');
+            if ($file !== false && !$existed) {
+                @chmod($path, 0600);
+            }
             if ($file === false) {
                 throw new UsageException(sprintf('Cannot write the log file %s.', $path));
             }
@@ -252,7 +257,7 @@ final class Application
      *
      * @return array<string, Command>
      */
-    private function commands(Catalog $catalog, GitHubApi $api, string $dataFile, ForgeSelector $forges): array
+    private function commands(Catalog $catalog, GitHubApi $api, ?string $token, string $dataFile, ForgeSelector $forges): array
     {
         $prompt = $this->prompt();
         $commands = [
@@ -268,6 +273,8 @@ final class Application
             $byName[$command->name()] = $command;
             $options[$command->name()] = array_values(array_unique(array_merge($command->options(), self::GLOBAL_OPTIONS)));
         }
+        $byName['doctor'] = new DoctorCommand($api, $token, $this->output, $this->git);
+        $options['doctor'] = array_values(array_unique(array_merge($byName['doctor']->options(), self::GLOBAL_OPTIONS)));
         $byName['completion'] = new CompletionCommand($options, $this->output);
 
         return $byName;
