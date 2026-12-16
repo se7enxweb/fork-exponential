@@ -53,6 +53,7 @@ fork-exponential sync --required --target=my-org             # merge upstream in
 | `fork` | Forks the selected repositories into `--target`. Skips forks that already exist. |
 | `sync` | Syncs each fork's default branch with upstream (GitHub's merge-upstream). |
 | `status` | Shows how many commits each fork is ahead of and behind upstream. |
+| `validate` | Checks the repository list (or `--data=<file>`) against the schema. |
 | `help [command]` | Usage. |
 
 **Selecting repositories** (`fork`, `sync`, `status`): name them (`fork-exponential fork ezfind expui ...`), or use
@@ -133,7 +134,11 @@ know where to report issues.
 ## The repository list
 
 [`data/official-repos.json`](data/official-repos.json) lists every official repository with its group,
-description, default branch and whether a working installation requires it. It was built from:
+description, default branch, whether a working installation requires it, its license as GitHub detects
+it, and the repository it was forked from (if any). Its format is described by
+[`data/official-repos.schema.json`](data/official-repos.schema.json); `fork-exponential validate` checks a
+list against it, plus the two rules a schema cannot express (each group is declared, names are unique).
+The list was built from:
 
 - the `require` section of the kernel's `composer.json` (all `se7enxweb/*` packages are marked required),
 - the Officially Supported list of Exponential packages,

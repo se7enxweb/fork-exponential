@@ -16,6 +16,7 @@ final class Fixtures
     public static function catalogData(): array
     {
         return [
+            'version' => 1,
             'owner' => 'se7enxweb',
             'groups' => ['kernel', 'extensions', 'themes'],
             'repositories' => [
@@ -49,12 +50,24 @@ final class Fixtures
      */
     public static function run(FakeHttpClient $http, array $args, ?string $token = 'test-token-value'): array
     {
+        return self::runRaw($http, array_merge($args, ['--data=' . self::catalogFile()]), $token);
+    }
+
+    /**
+     * Like run(), without adding the fixture catalog.
+     *
+     * @param list<string> $args
+     *
+     * @return array{0: int, 1: string, 2: string}
+     */
+    public static function runRaw(FakeHttpClient $http, array $args, ?string $token = 'test-token-value'): array
+    {
         $out = fopen('php://memory', 'w+');
         $err = fopen('php://memory', 'w+');
         assert(is_resource($out) && is_resource($err));
         $app = new Application($http, static fn () => $token, new Output($out, $err), static function (): void {
         });
-        $code = $app->run(array_merge(['fork-exponential'], $args, ['--data=' . self::catalogFile()]));
+        $code = $app->run(array_merge(['fork-exponential'], $args));
         rewind($out);
         rewind($err);
 

@@ -41,33 +41,21 @@ final class Catalog
      */
     public static function fromArray(array $data): self
     {
-        $owner = $data['owner'] ?? null;
-        if (!is_string($owner) || $owner === '') {
-            throw new CatalogException('The repository list has no "owner".');
-        }
-        $groups = [];
-        foreach ((array) ($data['groups'] ?? []) as $group) {
-            $groups[] = (string) $group;
+        $errors = (new Validator())->validate($data);
+        if ($errors !== []) {
+            throw new CatalogException(sprintf(
+                "The repository list is not valid (%d %s):\n  %s",
+                count($errors),
+                count($errors) === 1 ? 'error' : 'errors',
+                implode("\n  ", array_slice($errors, 0, 20)) . (count($errors) > 20 ? "\n  ..." : '')
+            ));
         }
         $repositories = [];
-        $seen = [];
-        foreach ((array) ($data['repositories'] ?? []) as $entry) {
-            $repository = Repository::fromArray($owner, (array) $entry);
-            if (!in_array($repository->group(), $groups, true)) {
-                throw new CatalogException(sprintf(
-                    'Repository %s has the unknown group "%s".',
-                    $repository->name(),
-                    $repository->group()
-                ));
-            }
-            if (isset($seen[strtolower($repository->name())])) {
-                throw new CatalogException(sprintf('Repository %s is listed twice.', $repository->name()));
-            }
-            $seen[strtolower($repository->name())] = true;
-            $repositories[] = $repository;
+        foreach ($data['repositories'] as $entry) {
+            $repositories[] = Repository::fromArray($data['owner'], $entry);
         }
 
-        return new self($owner, $groups, $repositories);
+        return new self($data['owner'], array_values($data['groups']), $repositories);
     }
 
     public function owner(): string

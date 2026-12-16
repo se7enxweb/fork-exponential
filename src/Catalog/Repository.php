@@ -19,7 +19,9 @@ final class Repository
         private string $description,
         private string $defaultBranch,
         private bool $required,
-        private array $sources = []
+        private array $sources = [],
+        private ?string $license = null,
+        private ?string $upstream = null
     ) {
     }
 
@@ -45,7 +47,9 @@ final class Repository
             $data['description'],
             $data['default_branch'],
             (bool) ($data['required'] ?? false),
-            $sources
+            $sources,
+            isset($data['license']) ? (string) $data['license'] : null,
+            isset($data['upstream']) ? (string) $data['upstream'] : null
         );
     }
 
@@ -93,6 +97,22 @@ final class Repository
     }
 
     /**
+     * SPDX identifier as GitHub detects it, "other", or null without a license file.
+     */
+    public function license(): ?string
+    {
+        return $this->license;
+    }
+
+    /**
+     * The repository this one was forked from ("owner/name"), if any.
+     */
+    public function upstream(): ?string
+    {
+        return $this->upstream;
+    }
+
+    /**
      * @return array<string, mixed>
      */
     public function toArray(): array
@@ -104,6 +124,8 @@ final class Repository
             'description' => $this->description,
             'default_branch' => $this->defaultBranch,
             'required' => $this->required,
+            'license' => $this->license,
+            'upstream' => $this->upstream,
             'url' => 'https://github.com/' . $this->fullName(),
         ];
     }
