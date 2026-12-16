@@ -48,6 +48,21 @@ final class Selection
         );
     }
 
+    public function isEmpty(): bool
+    {
+        return $this->names === [] && $this->groups === [] && !$this->all && !$this->requiredOnly;
+    }
+
+    /**
+     * The same selection with groups and flags chosen interactively.
+     *
+     * @param list<string> $groups
+     */
+    public function with(array $groups, bool $all, bool $requiredOnly): self
+    {
+        return new self($this->names, $groups, $all, $requiredOnly, $this->exclude, $this->prefix, $this->suffix);
+    }
+
     /**
      * @return list<Repository>
      */

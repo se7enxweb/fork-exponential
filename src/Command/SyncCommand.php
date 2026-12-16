@@ -8,6 +8,7 @@ use Se7enxweb\ForkExponential\Catalog\Catalog;
 use Se7enxweb\ForkExponential\Catalog\Repository;
 use Se7enxweb\ForkExponential\Console\Input;
 use Se7enxweb\ForkExponential\Console\Output;
+use Se7enxweb\ForkExponential\Console\Prompt;
 use Se7enxweb\ForkExponential\GitHub\GitHubApi;
 use Se7enxweb\ForkExponential\Model\Result;
 use Se7enxweb\ForkExponential\Model\Target;
@@ -16,9 +17,15 @@ use Se7enxweb\ForkExponential\Service\TargetResolver;
 
 final class SyncCommand extends RepositoryCommand
 {
-    public function __construct(Catalog $catalog, GitHubApi $api, TargetResolver $targets, Output $output, private SyncService $service)
-    {
-        parent::__construct($catalog, $api, $targets, $output);
+    public function __construct(
+        Catalog $catalog,
+        GitHubApi $api,
+        TargetResolver $targets,
+        Output $output,
+        private SyncService $service,
+        ?Prompt $prompt = null
+    ) {
+        parent::__construct($catalog, $api, $targets, $output, $prompt);
     }
 
     public function name(): string

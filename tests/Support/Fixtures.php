@@ -48,9 +48,9 @@ final class Fixtures
      *
      * @return array{0: int, 1: string, 2: string}
      */
-    public static function run(FakeHttpClient $http, array $args, ?string $token = 'test-token-value'): array
+    public static function run(FakeHttpClient $http, array $args, ?string $token = 'test-token-value', ?string $stdin = null): array
     {
-        return self::runRaw($http, array_merge($args, ['--data=' . self::catalogFile()]), $token);
+        return self::runRaw($http, array_merge($args, ['--data=' . self::catalogFile()]), $token, $stdin);
     }
 
     /**
@@ -60,13 +60,20 @@ final class Fixtures
      *
      * @return array{0: int, 1: string, 2: string}
      */
-    public static function runRaw(FakeHttpClient $http, array $args, ?string $token = 'test-token-value'): array
+    public static function runRaw(FakeHttpClient $http, array $args, ?string $token = 'test-token-value', ?string $stdin = null): array
     {
+        $in = null;
+        if ($stdin !== null) {
+            $in = fopen('php://memory', 'w+');
+            assert(is_resource($in));
+            fwrite($in, $stdin);
+            rewind($in);
+        }
         $out = fopen('php://memory', 'w+');
         $err = fopen('php://memory', 'w+');
         assert(is_resource($out) && is_resource($err));
         $app = new Application($http, static fn () => $token, new Output($out, $err), static function (): void {
-        });
+        }, null, $in);
         $code = $app->run(array_merge(['fork-exponential'], $args));
         rewind($out);
         rewind($err);

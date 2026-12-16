@@ -14,6 +14,17 @@ use Se7enxweb\ForkExponential\Model\Result;
  */
 final class Reporter
 {
+    private const COLORS = [
+        Outcome::CREATED => 'green',
+        Outcome::SYNCED => 'green',
+        Outcome::UP_TO_DATE => 'green',
+        Outcome::OK => 'green',
+        Outcome::EXISTS => 'yellow',
+        Outcome::MISSING => 'yellow',
+        Outcome::PLANNED => 'cyan',
+        Outcome::FAILED => 'red',
+    ];
+
     /** @var list<Result> */
     private array $results = [];
 
@@ -25,8 +36,23 @@ final class Reporter
     {
         $this->results[] = $result;
         if (!$this->json) {
-            $this->output->line(sprintf('%s %s - %s', Outcome::label($result->outcome()), $result->repository(), $result->message()));
+            $this->output->clearStatus();
+            $this->output->line(sprintf(
+                '%s %s - %s',
+                $this->output->color(Outcome::label($result->outcome()), self::COLORS[$result->outcome()] ?? 'bold'),
+                $result->repository(),
+                $result->message()
+            ));
         }
+    }
+
+    /**
+     * Shows "[3/61] se7enxweb/name" on standard error while a repository is being worked on (terminals only).
+     */
+    public function progress(int $current, int $total, string $repository): void
+    {
+        $width = strlen((string) $total);
+        $this->output->status(sprintf('[%' . $width . 'd/%d] %s', $current, $total, $repository));
     }
 
     /**
@@ -69,6 +95,7 @@ final class Reporter
             }
             $this->output->json($document);
         } else {
+            $this->output->clearStatus();
             if ($error !== null) {
                 $this->output->line('FAIL: stopped after ' . count($this->results) . ' repositories: ' . $error->getMessage());
             }
@@ -76,7 +103,12 @@ final class Reporter
             foreach ($counts as $name => $count) {
                 $parts[] = $count . ' ' . $name;
             }
-            $this->output->line(sprintf('%s: %s %s', $ok ? 'PASS' : 'FAIL', $command, implode(', ', $parts)));
+            $this->output->line(sprintf(
+                '%s: %s %s',
+                $this->output->color($ok ? 'PASS' : 'FAIL', $ok ? 'green' : 'red'),
+                $command,
+                implode(', ', $parts)
+            ));
         }
 
         return $failed === 0 ? ExitCode::SUCCESS : ExitCode::FAILURE;

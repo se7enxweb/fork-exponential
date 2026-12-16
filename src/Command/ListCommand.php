@@ -28,19 +28,31 @@ final class ListCommand implements Command
 
     public function usage(): string
     {
-        return 'list [--group=<groups>] [--required] [--json]';
+        return 'list [--group=<groups>] [--required] [--json | --names | --groups]';
     }
 
     public function options(): array
     {
-        return ['group', 'required', 'json'];
+        return ['group', 'required', 'json', 'names', 'groups'];
     }
 
     public function execute(Input $input): int
     {
+        if ($input->flag('groups')) {
+            $this->output->line(implode("\n", $this->catalog->groups()));
+
+            return ExitCode::SUCCESS;
+        }
         $groups = $input->listOption('group');
         $repositories = $this->catalog->select([], $groups, $groups === [], $input->flag('required'));
 
+        if ($input->flag('names')) {
+            foreach ($repositories as $repository) {
+                $this->output->line($repository->name());
+            }
+
+            return ExitCode::SUCCESS;
+        }
         if ($input->flag('json')) {
             $this->output->json(array_map(static fn (Repository $r) => $r->toArray(), $repositories));
 
@@ -50,13 +62,13 @@ final class ListCommand implements Command
         $current = null;
         foreach ($repositories as $repository) {
             if ($repository->group() !== $current) {
-                $this->output->line(($current === null ? '' : PHP_EOL) . '[' . $repository->group() . ']');
+                $this->output->line(($current === null ? '' : PHP_EOL) . $this->output->color('[' . $repository->group() . ']', 'bold'));
                 $current = $repository->group();
             }
             $this->output->line(sprintf(
                 '  %-48s %s%s',
                 $repository->fullName(),
-                $repository->isRequired() ? '(required) ' : '',
+                $repository->isRequired() ? $this->output->color('(required) ', 'cyan') : '',
                 $repository->description()
             ));
         }

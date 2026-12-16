@@ -9,7 +9,7 @@ namespace Se7enxweb\ForkExponential\Console;
  */
 final class Input
 {
-    private const SHORT = ['-h' => 'help', '-v' => 'verbose', '-vv' => 'debug', '-q' => 'quiet'];
+    private const SHORT = ['-h' => 'help', '-v' => 'verbose', '-vv' => 'debug', '-q' => 'quiet', '-i' => 'interactive', '-y' => 'yes'];
 
     /**
      * @param array<string, string|bool> $options
