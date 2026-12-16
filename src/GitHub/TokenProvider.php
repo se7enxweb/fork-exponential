@@ -8,7 +8,7 @@ namespace Se7enxweb\ForkExponential\GitHub;
  * Finds a GitHub token: GITHUB_TOKEN, then GH_TOKEN, then `gh auth token`.
  * The token is returned to the caller only; nothing here prints or logs it.
  */
-final class TokenResolver
+final class TokenProvider
 {
     /** @var callable(string): (string|false) */
     private $env;

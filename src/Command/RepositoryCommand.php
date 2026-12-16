@@ -1,0 +1,65 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Se7enxweb\ForkExponential\Command;
+
+use Se7enxweb\ForkExponential\Catalog\Catalog;
+use Se7enxweb\ForkExponential\Catalog\Repository;
+use Se7enxweb\ForkExponential\Console\Input;
+use Se7enxweb\ForkExponential\Console\Output;
+use Se7enxweb\ForkExponential\Console\Reporter;
+use Se7enxweb\ForkExponential\Console\UsageException;
+use Se7enxweb\ForkExponential\GitHub\GitHubApi;
+use Se7enxweb\ForkExponential\Model\Result;
+use Se7enxweb\ForkExponential\Model\Selection;
+use Se7enxweb\ForkExponential\Model\Target;
+use Se7enxweb\ForkExponential\Service\TargetResolver;
+
+/**
+ * Shared flow of fork, sync and status: select repositories, resolve the target,
+ * run one operation per repository, report.
+ */
+abstract class RepositoryCommand implements Command
+{
+    public const SELECTION_USAGE = '(<name>... | --group=<groups> | --required | --all) [--exclude=<names>] [--prefix=<p>] [--suffix=<s>]';
+
+    public function __construct(
+        protected Catalog $catalog,
+        protected GitHubApi $api,
+        protected TargetResolver $targets,
+        protected Output $output
+    ) {
+    }
+
+    final public function execute(Input $input): int
+    {
+        $login = $input->option('target');
+        if ($login === null) {
+            throw new UsageException('Give the GitHub organization or user to work on: --target=<login>.');
+        }
+        $selection = Selection::fromInput($input);
+        $repositories = $selection->apply($this->catalog);
+        if (!$this->api->hasToken() && (!$input->flag('dry-run') || !$this->worksWithoutToken())) {
+            throw new AuthenticationRequired();
+        }
+        $target = $this->targets->resolve($login);
+
+        $reporter = new Reporter($this->output, $input->flag('json'));
+        foreach ($repositories as $repository) {
+            $reporter->add($this->process($repository, $target, $selection->forkName($repository), $input));
+        }
+
+        return $reporter->finish($this->name(), $input->flag('dry-run'));
+    }
+
+    /**
+     * Whether --dry-run can plan without a token.
+     */
+    protected function worksWithoutToken(): bool
+    {
+        return true;
+    }
+
+    abstract protected function process(Repository $repository, Target $target, string $forkName, Input $input): Result;
+}

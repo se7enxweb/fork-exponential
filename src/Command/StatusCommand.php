@@ -4,11 +4,23 @@ declare(strict_types=1);
 
 namespace Se7enxweb\ForkExponential\Command;
 
+use Se7enxweb\ForkExponential\Catalog\Catalog;
+use Se7enxweb\ForkExponential\Catalog\Repository;
 use Se7enxweb\ForkExponential\Console\Input;
-use Se7enxweb\ForkExponential\GitHub\GitHubException;
+use Se7enxweb\ForkExponential\Console\Output;
+use Se7enxweb\ForkExponential\GitHub\GitHubApi;
+use Se7enxweb\ForkExponential\Model\Result;
+use Se7enxweb\ForkExponential\Model\Target;
+use Se7enxweb\ForkExponential\Service\StatusService;
+use Se7enxweb\ForkExponential\Service\TargetResolver;
 
-final class StatusCommand extends Command
+final class StatusCommand extends RepositoryCommand
 {
+    public function __construct(Catalog $catalog, GitHubApi $api, TargetResolver $targets, Output $output, private StatusService $service)
+    {
+        parent::__construct($catalog, $api, $targets, $output);
+    }
+
     public function name(): string
     {
         return 'status';
@@ -21,48 +33,16 @@ final class StatusCommand extends Command
 
     public function usage(): string
     {
-        return 'status --target=<login> (<name>... | --group=<groups> | --required | --all) [--exclude=<names>]'
-            . ' [--prefix=<p>] [--suffix=<s>] [--json]';
+        return 'status --target=<login> ' . self::SELECTION_USAGE . ' [--json]';
     }
 
-    public function execute(Input $input): int
+    protected function worksWithoutToken(): bool
     {
-        $target = $this->target($input);
-        $repositories = $this->selection($input);
-        if (!$this->api->hasToken()) {
-            throw new AuthenticationRequired();
-        }
+        return false;
+    }
 
-        $results = [];
-        foreach ($repositories as $repository) {
-            $forkName = $this->forkName($input, $repository);
-            $result = ['repository' => $repository->fullName(), 'fork' => $target . '/' . $forkName];
-            try {
-                $fork = $this->api->getRepository($target, $forkName);
-                if ($fork === null) {
-                    $result += ['result' => 'missing', 'message' => 'no fork at ' . $target . '/' . $forkName];
-                } elseif (!$this->isForkOf($fork, $repository)) {
-                    $result += ['result' => 'failed', 'message' => $target . '/' . $forkName . ' is not a fork of ' . $repository->fullName()];
-                } else {
-                    $upstreamBranch = (string) ($fork['parent']['default_branch'] ?? $repository->defaultBranch());
-                    $forkBranch = (string) ($fork['default_branch'] ?? $upstreamBranch);
-                    $compare = $this->api->compare($repository->owner(), $repository->name(), $upstreamBranch, $target, $forkBranch);
-                    $ahead = (int) ($compare['ahead_by'] ?? 0);
-                    $behind = (int) ($compare['behind_by'] ?? 0);
-                    $result += [
-                        'result' => 'ok',
-                        'ahead_by' => $ahead,
-                        'behind_by' => $behind,
-                        'message' => sprintf('%d ahead, %d behind %s', $ahead, $behind, $upstreamBranch),
-                    ];
-                }
-            } catch (GitHubException $e) {
-                $result += ['result' => 'failed', 'message' => $e->getMessage()];
-            }
-            $this->report($input, $result);
-            $results[] = $result;
-        }
-
-        return $this->finish($input, 'status', $results);
+    protected function process(Repository $repository, Target $target, string $forkName, Input $input): Result
+    {
+        return $this->service->status($repository, $target, $forkName);
     }
 }

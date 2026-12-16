@@ -17,10 +17,15 @@ use Se7enxweb\ForkExponential\Console\Output;
 use Se7enxweb\ForkExponential\Console\UsageException;
 use Se7enxweb\ForkExponential\GitHub\GitHubApi;
 use Se7enxweb\ForkExponential\GitHub\GitHubException;
-use Se7enxweb\ForkExponential\GitHub\TokenResolver;
+use Se7enxweb\ForkExponential\GitHub\TokenProvider;
 use Se7enxweb\ForkExponential\Http\CurlHttpClient;
 use Se7enxweb\ForkExponential\Http\HttpClient;
 use Se7enxweb\ForkExponential\Http\HttpException;
+use Se7enxweb\ForkExponential\Service\ForkInspector;
+use Se7enxweb\ForkExponential\Service\ForkService;
+use Se7enxweb\ForkExponential\Service\StatusService;
+use Se7enxweb\ForkExponential\Service\SyncService;
+use Se7enxweb\ForkExponential\Service\TargetResolver;
 
 final class Application
 {
@@ -41,7 +46,7 @@ final class Application
 
     public static function create(): self
     {
-        $resolver = new TokenResolver();
+        $resolver = new TokenProvider();
 
         return new self(new CurlHttpClient(), [$resolver, 'resolve'], new Output());
     }
@@ -56,7 +61,7 @@ final class Application
             if ($input->flag('version')) {
                 $this->output->line('fork-exponential ' . self::VERSION);
 
-                return Command::SUCCESS;
+                return ExitCode::SUCCESS;
             }
             $catalog = Catalog::fromFile($input->option('data') ?? Catalog::defaultPath());
             $needsToken = !in_array($input->command(), [null, 'list', 'help'], true) && !$input->flag('help');
@@ -67,7 +72,7 @@ final class Application
             if ($name === null || $name === 'help') {
                 $this->help($commands, $input->arguments()[0] ?? null);
 
-                return Command::SUCCESS;
+                return ExitCode::SUCCESS;
             }
             if (!isset($commands[$name])) {
                 throw new UsageException(sprintf('Unknown command "%s".', $name));
@@ -75,7 +80,7 @@ final class Application
             if ($input->flag('help')) {
                 $this->help($commands, $name);
 
-                return Command::SUCCESS;
+                return ExitCode::SUCCESS;
             }
 
             return $commands[$name]->execute($input);
@@ -83,34 +88,46 @@ final class Application
             $this->output->error('FAIL: ' . $e->getMessage());
             $this->output->error('Run `fork-exponential help` for usage.');
 
-            return Command::USAGE;
+            return ExitCode::USAGE;
         } catch (AuthenticationRequired $e) {
             $this->output->error('FAIL: ' . $e->getMessage());
 
-            return Command::AUTH;
+            return ExitCode::AUTH;
         } catch (GitHubException $e) {
             $this->output->error('FAIL: ' . $e->getMessage());
 
-            return $e->status() === 401 ? Command::AUTH : Command::FAILURE;
+            return $e->status() === 401 ? ExitCode::AUTH : ExitCode::FAILURE;
         } catch (HttpException $e) {
             $this->output->error('FAIL: ' . $e->getMessage());
 
-            return Command::FAILURE;
+            return ExitCode::FAILURE;
         }
     }
 
     /**
      * @return array<string, Command>
      */
+    /**
+     * Wires the object graph by hand: no container, every collaborator is a constructor argument.
+     *
+     * @return array<string, Command>
+     */
     private function commands(Catalog $catalog, GitHubApi $api): array
     {
-        $commands = [];
-        foreach ([ListCommand::class, ForkCommand::class, SyncCommand::class, StatusCommand::class] as $class) {
-            $command = new $class($catalog, $api, $this->output);
-            $commands[$command->name()] = $command;
+        $inspector = new ForkInspector($api);
+        $targets = new TargetResolver($api);
+        $commands = [
+            new ListCommand($catalog, $this->output),
+            new ForkCommand($catalog, $api, $targets, $this->output, new ForkService($api, $inspector)),
+            new SyncCommand($catalog, $api, $targets, $this->output, new SyncService($api, $inspector)),
+            new StatusCommand($catalog, $api, $targets, $this->output, new StatusService($api, $inspector)),
+        ];
+        $byName = [];
+        foreach ($commands as $command) {
+            $byName[$command->name()] = $command;
         }
 
-        return $commands;
+        return $byName;
     }
 
     /**

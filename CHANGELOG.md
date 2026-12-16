@@ -3,6 +3,12 @@
 All notable changes to this project are documented here. Versions follow the tags on GitHub; a
 published version is never changed.
 
+## [Unreleased]
+
+- Updated: commands are thin; the work moved into services (`ForkService`, `SyncService`, `StatusService`,
+  `TargetResolver`, `ForkInspector`) that return `Result` value objects, printed by one `Reporter`.
+- Updated: the token class is now `GitHub\TokenProvider`; exit codes live in `ExitCode`.
+
 ## [0.1.0] - 2026-12-16
 
 - Added: `list`, `fork`, `sync` and `status` commands, with `--dry-run` and `--json` on every command.
