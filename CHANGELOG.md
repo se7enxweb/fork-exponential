@@ -11,6 +11,11 @@ published version is never changed.
   secondary rate limits, waits for the reset of an exhausted primary limit (bounded by the new `--max-wait`),
   retries network errors on reads only, and sends conditional requests (ETag) so repeated reads cost no quota.
 - Updated: curl asks for compressed responses and HTTP/2, only speaks HTTP(S), and sends a versioned User-Agent.
+- Added: `data/official-repos.schema.json` (JSON Schema) and the `validate` command; every list, bundled or
+  given with `--data`, is validated on load and errors name the JSON pointer of the bad value.
+- Added: `license` (as GitHub detects it) and `upstream` (the repository it was forked from) for every entry,
+  and both as columns in `docs/official-repositories.md`.
+- Updated: the list carries a format `version` (1).
 - Updated: the token class is now `GitHub\TokenProvider`; exit codes live in `ExitCode`.
 
 ## [0.1.0] - 2026-12-16

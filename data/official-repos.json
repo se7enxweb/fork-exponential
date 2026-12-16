@@ -1,4 +1,6 @@
 {
+    "$schema": "./official-repos.schema.json",
+    "version": 1,
     "owner": "se7enxweb",
     "groups": [
         "kernel",
@@ -18,6 +20,8 @@
             "description": "Exponential kernel library expcomponents-archive.",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "zetacomponents/Archive",
             "sources": [
                 "expcomponents",
                 "kernel-composer-require"
@@ -29,6 +33,8 @@
             "description": "Exponential's maintained fork of Zeta Components Authentication",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "zetacomponents/Authentication",
             "sources": [
                 "expcomponents",
                 "kernel-composer-require"
@@ -40,6 +46,8 @@
             "description": "Exponential's maintained fork of Zeta Components AuthenticationDatabaseTiein",
             "default_branch": "master",
             "required": false,
+            "license": "other",
+            "upstream": "zetacomponents/AuthenticationDatabaseTiein",
             "sources": [
                 "expcomponents"
             ]
@@ -50,6 +58,8 @@
             "description": "Exponential's maintained fork of Zeta Components Base",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "zetacomponents/Base",
             "sources": [
                 "expcomponents",
                 "kernel-composer-require"
@@ -61,6 +71,8 @@
             "description": "Exponential's maintained fork of Zeta Components Cache",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "zetacomponents/Cache",
             "sources": [
                 "expcomponents",
                 "kernel-composer-require"
@@ -72,6 +84,8 @@
             "description": "Exponential's maintained fork of Zeta Components Configuration",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "zetacomponents/Configuration",
             "sources": [
                 "expcomponents",
                 "kernel-composer-require"
@@ -83,6 +97,8 @@
             "description": "Exponential's maintained fork of Zeta Components ConsoleTools",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "zetacomponents/ConsoleTools",
             "sources": [
                 "expcomponents",
                 "kernel-composer-require"
@@ -94,6 +110,8 @@
             "description": "Exponential's maintained fork of Zeta Components Database",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "zetacomponents/Database",
             "sources": [
                 "expcomponents",
                 "kernel-composer-require"
@@ -105,6 +123,8 @@
             "description": "Exponential's maintained fork of Zeta Components Debug",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "zetacomponents/Debug",
             "sources": [
                 "expcomponents",
                 "kernel-composer-require"
@@ -116,6 +136,8 @@
             "description": "Exponential's maintained fork of Zeta Components EventLog",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "zetacomponents/EventLog",
             "sources": [
                 "expcomponents",
                 "kernel-composer-require"
@@ -127,6 +149,8 @@
             "description": "Exponential's maintained fork of Zeta Components Feed",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "zetacomponents/Feed",
             "sources": [
                 "expcomponents",
                 "kernel-composer-require"
@@ -138,6 +162,8 @@
             "description": "Exponential's maintained fork of Zeta Components Graph",
             "default_branch": "master",
             "required": false,
+            "license": "other",
+            "upstream": "zetacomponents/Graph",
             "sources": [
                 "expcomponents"
             ]
@@ -148,6 +174,8 @@
             "description": "Exponential's maintained fork of Zeta Components ImageAnalysis",
             "default_branch": "master",
             "required": false,
+            "license": "other",
+            "upstream": "zetacomponents/ImageAnalysis",
             "sources": [
                 "expcomponents"
             ]
@@ -158,6 +186,8 @@
             "description": "Exponential's maintained fork of Zeta Components ImageConversion",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "zetacomponents/ImageConversion",
             "sources": [
                 "expcomponents",
                 "kernel-composer-require"
@@ -169,6 +199,8 @@
             "description": "Exponential's maintained fork of Zeta Components Mail",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "zetacomponents/Mail",
             "sources": [
                 "expcomponents",
                 "kernel-composer-require"
@@ -180,6 +212,8 @@
             "description": "Exponential's maintained fork of Zeta Components MvcTools",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "zetacomponents/MvcTools",
             "sources": [
                 "expcomponents",
                 "kernel-composer-require"
@@ -191,6 +225,8 @@
             "description": "Exponential's maintained fork of Zeta Components PersistentObject",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "zetacomponents/PersistentObject",
             "sources": [
                 "expcomponents",
                 "kernel-composer-require"
@@ -202,6 +238,8 @@
             "description": "Exponential's maintained fork of Zeta Components SignalSlot",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "zetacomponents/SignalSlot",
             "sources": [
                 "expcomponents",
                 "kernel-composer-require"
@@ -213,6 +251,8 @@
             "description": "Exponential's maintained fork of Zeta Components SystemInformation",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "zetacomponents/SystemInformation",
             "sources": [
                 "expcomponents",
                 "kernel-composer-require"
@@ -224,6 +264,8 @@
             "description": "Exponential's maintained fork of Zeta Components Webdav",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "zetacomponents/Webdav",
             "sources": [
                 "expcomponents",
                 "kernel-composer-require"
@@ -235,6 +277,8 @@
             "description": "Exponential's maintained fork of Zeta Components Workflow",
             "default_branch": "master",
             "required": false,
+            "license": "other",
+            "upstream": "zetacomponents/Workflow",
             "sources": [
                 "expcomponents"
             ]
@@ -245,6 +289,8 @@
             "description": "7x Exponential (AppOS/CMS/DXP/CMF/PHP Stack) Version 6.0.15-alpha12. Stable release in 2026/Q4. Fund Our Groundbreaking New Modern Work with a GitHub Sponsor Subscription. Exponential is The Premier Web Content Publishing + e-Commerce Platform that is Easy To Use, Secure, Long Lasting, Neverfail Free Software Publishing Solution. Fork our work!",
             "default_branch": "main",
             "required": true,
+            "license": "other",
+            "upstream": "netgen/ezpublish-legacy",
             "sources": [
                 "curated",
                 "kernel"
@@ -256,6 +302,8 @@
             "description": "A custom composer installer for Exponential extensions based on Netgen Software",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "netgen/ezpublish-legacy-installer",
             "sources": [
                 "curated",
                 "kernel-composer-require"
@@ -267,6 +315,8 @@
             "description": "PHP-version floor metapackage for Exponential 6.0.15+: selects dependency versions that work on each PHP from 7.4 to 8.5",
             "default_branch": "main",
             "required": true,
+            "license": null,
+            "upstream": null,
             "sources": [
                 "curated",
                 "kernel-composer-require"
@@ -278,6 +328,8 @@
             "description": "BC CIE is an Exponential extension which provides a flexible solution for quick and simple export of collected information content in csv or sylk (excel) formatted files with Exponential. Great for reports!",
             "default_branch": "master",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": "brookinsconsulting/bccie",
             "sources": [
                 "official-status-supported"
             ]
@@ -288,6 +340,8 @@
             "description": "BC Google Sitemaps extension for Exponential creates an XML sitemap of an Exponential installation for the Google webmaster tools and other services using a cronjob or dynamic module view",
             "default_branch": "master",
             "required": true,
+            "license": null,
+            "upstream": "brookinsconsulting/bcgooglesitemaps",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -299,6 +353,8 @@
             "description": "The BC Website Statistics extension allows a website to collect page view, web shop order and other statistics using Google Analytics. This product is a Certified Exponential Extension. Collect statistics with Exponential using the popular Google Analytics service",
             "default_branch": "master",
             "required": true,
+            "license": null,
+            "upstream": "brookinsconsulting/bcwebsitestatistics",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -310,6 +366,8 @@
             "description": "This datatype stores the date in the format of YYYY-MM-DD in the data_text field",
             "default_branch": "master",
             "required": true,
+            "license": null,
+            "upstream": "netgen/birthday",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -321,6 +379,8 @@
             "description": "CJW Newsletter - Exponential 6.x Newsletter Solution Extension (Stable)",
             "default_branch": "master",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": "cjw-network/cjw_newsletter",
             "sources": [
                 "official-status-supported"
             ]
@@ -331,6 +391,8 @@
             "description": "CJW TMV Extension Solution (Exponential Extension) Provides required tools to use the web service via cli cronjob tools and more!",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -341,6 +403,8 @@
             "description": "Exponential extension enhancedezbinaryfile.",
             "default_branch": "master",
             "required": true,
+            "license": null,
+            "upstream": "brookinsconsulting/enhancedezbinaryfile",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -352,6 +416,8 @@
             "description": "The Enhanced Selection type was initially based on the standard Exponential Selection ('ezselection') datatype. It's original intent was to provide the same functionality as the standard datatype, but store an identifier instead of an id in the contentobject attribute.",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "netgen/enhancedselection2",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -363,6 +429,8 @@
             "description": "7x Exponential AdminUI extension provides a feature complete port of the legendary Netgen AdminUI Administration UI. This solution depends on Exponential 6.0.15* or greater. Try this alternate Administration Interphase and work faster! Great for Project Managers!",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -373,6 +441,8 @@
             "description": "Exponential App Connect: connects an Exponential site to the Exponential App (public OAuth clients, CORS origins, app-link files). GPL-2.0-or-later.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -383,6 +453,8 @@
             "description": "Exponential Code: a browser workbench for an Exponential installation's templates, settings and extensions.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -393,6 +465,8 @@
             "description": "Enhanced Link eZ4 datatype for Exponential 6.x, ported from the Netgen Ibexa field type.",
             "default_branch": "main",
             "required": false,
+            "license": null,
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -403,6 +477,8 @@
             "description": "A Tiptap based online editor for ezxmltext fields in Exponential 6, next to the Online Editor (ezoe). Editors switch between the two on the fly, on the same content, without losing what they typed. Optional AI commands call a provider of your choice from the server; they are off by default. Great for AI text rewriting!",
             "default_branch": "main",
             "required": false,
+            "license": null,
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -413,6 +489,8 @@
             "description": "Exponential extension: purge Varnish, nginx, any HTTP purge API and Cloudflare when content changes, with the kernel's own purge tags",
             "default_branch": "main",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "kernel-composer-require"
             ]
@@ -423,6 +501,8 @@
             "description": "request-shield for Exponential: a mini web application firewall that decides every request before the kernel starts, with Setup > Request shield in the admin.",
             "default_branch": "main",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -434,6 +514,8 @@
             "description": "Exponential static site import framework: import static HTML, Markdown and crawled sites into the content tree by content classes",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -444,6 +526,8 @@
             "description": "Exponential Intelligence An Exponential Powered AI Content Creation Engine for Exponential 6.0.15++. Great for project managers and content writers!",
             "default_branch": "main",
             "required": true,
+            "license": "other",
+            "upstream": null,
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -455,6 +539,8 @@
             "description": "This Exponential extension allows to change a content object's content class. Great for active content developers!",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -465,6 +551,8 @@
             "description": "Exponential Layouts: the layout, zone, block and rule engine for Exponential CMS, by 7x.",
             "default_branch": "main",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -476,6 +564,8 @@
             "description": "Public PHP API adapters bridging Exponential content to Exponential Layouts for Exponential 6.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -486,6 +576,8 @@
             "description": "Content browser backend for selecting content items in Exponential Layouts on Exponential Legacy / Exponential 6.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -496,6 +588,8 @@
             "description": "Content browser core backend services for Exponential Layouts on Exponential Legacy / Exponential 6.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -506,6 +600,8 @@
             "description": "Server-rendered content browser UI for Exponential Layouts on Exponential Legacy / Exponential 6, replacing the React content-browser-ui package.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -516,6 +612,8 @@
             "description": "Core domain layer of Exponential Layouts for Exponential CMS.",
             "default_branch": "main",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -527,6 +625,8 @@
             "description": "Relation list collection query handlers for Exponential Layouts on Exponential Legacy / Exponential 6, replacing netgen/layouts-ibexa-relation-list-query.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -537,6 +637,8 @@
             "description": "Site API bridge between Exponential Layouts and expsite_api on Exponential Legacy / Exponential 6, replacing netgen/layouts-ibexa-site-api.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -547,6 +649,8 @@
             "description": "Standard block handler set of Exponential Layouts for Exponential CMS.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -557,6 +661,8 @@
             "description": "Tags collection query handler for Exponential Layouts on Exponential Legacy / Exponential 6, replacing netgen/layouts-ibexa-tags-query.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -567,6 +673,8 @@
             "description": "Exponential Layouts UI - Admin user interface for Exponential Layouts",
             "default_branch": "main",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -578,6 +686,8 @@
             "description": "JSON HTTP API and SPA shell for the Exponential Layouts admin UI, served under /explayouts_ui_api/app.",
             "default_branch": "main",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -589,6 +699,8 @@
             "description": "The browser libraries of Exponential Code (Monaco Editor, codicons, xterm.js, Yjs, CodeMirror 6), pinned and checksummed, as an Exponential extension.",
             "default_branch": "main",
             "required": false,
+            "license": "other",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -599,6 +711,8 @@
             "description": "Paystack payment gateway for the Exponential shop: inline Paystack checkout (cards, M-Pesa mobile money) as a kernel payment gateway on shop/checkout, verified server-side on the callback and a signed webhook, in KES, USD and every currency Paystack enables. Composer: se7enxweb/exppaystack. GPL-2.0-or-later.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -609,6 +723,8 @@
             "description": "Galach search query parser and node filter for Exponential CMS. Ported from netgen/query-translator.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -619,6 +735,8 @@
             "description": "The Exponential job queue: a generic, database-backed job queue with priority classes, fair scheduling, per-resource concurrency limits, leases, retries, a dead letter, idempotency, CLI/cron/systemd workers and an admin dashboard",
             "default_branch": "main",
             "required": false,
+            "license": "other",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -629,6 +747,8 @@
             "description": "Exponential Site API. Replaces Netgen's Ibexa Site API with simple PHP services over the native eZ content tree.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -639,6 +759,8 @@
             "description": "Exp site application design override and per-project customization holder",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -649,6 +771,8 @@
             "description": "Site helper classes (breadcrumb path, redirect, mail) for Exponential CMS. Ported from netgen/site-bundle.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -659,6 +783,8 @@
             "description": "Exponential UI - A feature complete replacement for YUI LIbraries and Features within an jquery4 based UI Library for Exponential 6; Designed to retain features implemented previously without loosing anything previously supported! Great for modern designers and developer needs!",
             "default_branch": "main",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -670,6 +796,8 @@
             "description": "expwt: the website sidebar / toolbar of Exponential — edit, create and manage content on the site itself (successor of ezwt)",
             "default_branch": "main",
             "required": false,
+            "license": "other",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -680,6 +808,8 @@
             "description": "Content editing autosave extension for Exponential",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "ezsystems/ezautosave",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -691,6 +821,8 @@
             "description": "Exponential extension ezfind.",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "ezsystems/ezfind",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -702,6 +834,8 @@
             "description": "[READ-ONLY] Subtree split from se7enxweb/ezflow-ezpackage, for everyone to use via composer installation tool.",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "ezsystems/ezflow-ls-extension",
             "sources": [
                 "kernel-composer-require"
             ]
@@ -712,6 +846,8 @@
             "description": "[READ-ONLY] Subtree split from se7enxweb/ezgmaplocation-ezpackage, for use via composer",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "ezsystems/ezgmaplocation-ls-extension",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -723,6 +859,8 @@
             "description": "Exponential extension ezie.",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "ezsystems/ezie",
             "sources": [
                 "kernel-composer-require"
             ]
@@ -733,6 +871,8 @@
             "description": "Exponential extension ezmbpaex.",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "ezsystems/ezmbpaex",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -744,6 +884,8 @@
             "description": "Upload By Drag and Drop, Works great on mobile devices to upload multiple files into Exponential. A must have tool!",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "ezsystems/ezmultiupload",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -755,6 +897,8 @@
             "description": "eZ ODF Enables import and export of OpenOffice.org Writer documents within Exponential",
             "default_branch": "master",
             "required": false,
+            "license": "other",
+            "upstream": "ezsystems/ezodf",
             "sources": [
                 "official-status-supported"
             ]
@@ -765,6 +909,8 @@
             "description": "Oracle Database driver for Exponential (CMS) to use the powerful Oracle Database Server as a supported database backend",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "ezsystems/ezoracle",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -776,6 +922,8 @@
             "description": "Exponential Extension allowing to reassign the Content Owner in the Admin Interface",
             "default_branch": "master",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": "kaliop-uk/ezownerchange",
             "sources": [
                 "official-status-supported"
             ]
@@ -786,6 +934,8 @@
             "description": "Exponential PayPal Payment Solution. Provides for a quick and feature rich redirection to paypal.com to complete web shop order payments. Great for almost everyone!",
             "default_branch": "master",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": "mugoweb/ezpaypal",
             "sources": [
                 "kernel-composer-require"
             ]
@@ -796,6 +946,8 @@
             "description": "Complete Private Messaging solution for your existing Exponential Websites. This is a Module Extension.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -806,6 +958,8 @@
             "description": "Exponential 6 REST API v2 content provider for updating Exponential Content Remotely. Great for smarter developers!",
             "default_branch": "main",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -817,6 +971,8 @@
             "description": "[READ-ONLY] Subtree split from se7enxweb/ezstarrating-ezpackage, for use via composer",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "ezsystems/ezstarrating-ls-extension",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -828,6 +984,8 @@
             "description": "eZ Tags is an Exponential extension for taxonomy management and easier classification of content objects, providing more functionality for tagging content objects than ezkeyword datatype included in Exponential kernel.",
             "default_branch": "master",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": "ezsystems/eztags",
             "sources": [
                 "official-status-supported"
             ]
@@ -838,6 +996,8 @@
             "description": "Exponential websites security and feature support require Composer based installations require regular updates to stay current and stable. This extension provideds administration GUI and cli tools to use to manage and update via composer within the Exponential Admin. This power tool that ensures security updates prevent problems not cause them.",
             "default_branch": "main",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -849,6 +1009,8 @@
             "description": "Exponential kernel override extension featuring template operator php class overrides that replace at runtime the template operators like ezurl and ezroot to bind content trees to siteaccess host names for true\\  multisite content object resolution to url routes. Great for all large content websites and website networks. Great for smart developers!",
             "default_branch": "master",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -860,6 +1022,8 @@
             "description": "Git Manager is an Exponential 6.0 (Legacy) extension that provides tools to update code checkouts remotely and backup the database / var / settings / extensions filles, comporess them, encrypt the and download them all within the Exponential Admin. Great for smart developers! :) Be Well To Each Other!",
             "default_branch": "master",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": "brookinsconsulting/git_manager",
             "sources": [
                 "official-status-supported"
             ]
@@ -870,6 +1034,8 @@
             "description": "hCaptcha provides a hCaptcha Exponential datatype that can be used in user registartion, editing content and information collection. This solution is based on an original creation by Bruce Morrison.",
             "default_branch": "master",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -881,6 +1047,8 @@
             "description": "NG Class List Datatype is an Exponential extension that provides a datatype to select and store a list of content classes. Great for advanced developers!",
             "default_branch": "master",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": "netgen/ngclasslist",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -892,6 +1060,8 @@
             "description": "An Exponential extension to simplify the creation of template operator and provide templates with INI settings whitelist PHP Function support",
             "default_branch": "master",
             "required": true,
+            "license": null,
+            "upstream": "brookinsconsulting/OWSimpleOperator",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -903,6 +1073,8 @@
             "description": "Content Creation Tools Vital To CMS Development with Exponential CMS. Compatible with Exponential/Exponential/eZ Platform.",
             "default_branch": "master",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": "heliopsis/powercontent",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -914,6 +1086,8 @@
             "description": "reCAPTCHA provides a reCAPTCHA Exponential datatype that can be used in user registartion, editing content and information collection. This solution was originally created by Bruce Morrison.",
             "default_branch": "master",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": "brookinsconsulting/recaptcha",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -925,6 +1099,8 @@
             "description": "Two-factor authentication (TOTP / email OTP) and OAuth social-login handler solutions for Exponential 6.x CMS",
             "default_branch": "main",
             "required": false,
+            "license": null,
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -935,6 +1111,8 @@
             "description": "sevenx_dse is the 7x Database Source Editor powered by AdminNeo (Core+Exponential)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -945,6 +1123,8 @@
             "description": "Stripe Payment Element gateway for Exponential. Integrates the Stripe PaymentIntents API and Stripe.js Payment Element into the Exponential shop workflow. Supports cards, Apple Pay, Google Pay, Link, Stripe Tax, and all Stripe-enabled payment methods. Stable; Free; Copyleft; Secure. Download today!",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -955,6 +1135,8 @@
             "description": "PayPal Checkout extension for Exponential on PayPal's current REST APIs (Orders v2, Payments v2, Webhooks v1): shop gateway, buttons, authorize-then-capture, refunds, verified webhooks.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -965,6 +1147,8 @@
             "description": "Exponential extension which provides for a brand new way to use smarty based template engine templates enhanced with Exponential features for any Exponential compatible installations via a separate extension providing the engine via kernel override extension.. Great for all Exponential based websites. Great for smart developers!",
             "default_branch": "main",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -976,6 +1160,8 @@
             "description": "Exponential solution to provide valkey, dragonflydb, redis and redis compatible database access via template operator commands.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -986,6 +1172,8 @@
             "description": "Exponential 6.x Based Extension Providing File Cache System Replacement Via Redis / Valkey Storage / Access PHP Layers. Provides for radical faster page loading speeds around 38 - 145ms averages ranges for example in a default installation. Great for smarter modern developers!",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -996,6 +1184,8 @@
             "description": "Content Import extension for Exponential. Simple to use, easy to configure. Very flexible. Great for smart developers!",
             "default_branch": "master",
             "required": false,
+            "license": null,
+            "upstream": "lolautruche/sqliimport",
             "sources": [
                 "official-status-supported"
             ]
@@ -1006,6 +1196,8 @@
             "description": "The Swark extension implements many template operators and a couple of workflow events which are needed very often, yet missing in Exponential. The master branch is compatible with Exponential 5.x+",
             "default_branch": "master",
             "required": true,
+            "license": null,
+            "upstream": "brookinsconsulting/swark",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -1017,6 +1209,8 @@
             "description": "Exponential \"syndication\" extension provides content synchronization from one Exponential installations to another via Soap configured on both instalations of Exponential. This provides for centralized user registration content syncing. Great for smarter developers!",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -1027,6 +1221,8 @@
             "description": "Help desk ticket solution for Exponential. Based on an original xrow extension ported upgraded. Exponential 6, PHP 8.0-8.5, GPL v2 or later.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -1037,6 +1233,8 @@
             "description": "Exponential Tron is The True Blue open MCP server layer of Exponential. stdio and streamable HTTP transports, per-user tokens, Exponential roles and policies, an audit log, and programs loaded by convention. By 7x.",
             "default_branch": "main",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -1048,6 +1246,8 @@
             "description": "Exponential solutions providing advanced Content Import / Export Platform for CSV,XML,JSON,eZPKG Formated Imports and Exports",
             "default_branch": "master",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": "brookinsconsulting/xrowextract",
             "sources": [
                 "official-status-supported"
             ]
@@ -1058,6 +1258,8 @@
             "description": "Add seo meta data and sitemap capabilites to Exponential Platform",
             "default_branch": "master",
             "required": true,
+            "license": null,
+            "upstream": "brookinsconsulting/xrowmetadata",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -1069,6 +1271,8 @@
             "description": "Exponential Extension for full bootstrap 5 integration and BS Icons. Great for Designers!",
             "default_branch": "main",
             "required": false,
+            "license": null,
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -1079,6 +1283,8 @@
             "description": "Converted Exponential Platform Nexus v2.5+ media-site based design theme for Exponential Legacy / Exponential 6 - hand-maintained eZ4 templates, media design, template operators and siteaccess settings for the CJW JAC Example Startersite demo site.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -1089,6 +1295,8 @@
             "description": "Exponential site data media pack - feature-ripped from netgen/media-site-data",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -1099,6 +1307,8 @@
             "description": "7x Site Installer - one-click bootstrap for hourly site developers using Exp Layouts ports",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "official-status-supported"
             ]
@@ -1109,6 +1319,8 @@
             "description": "[READ-ONLY] Subtree split from se7enxweb/ezdemo-ezpackage, for everyone to use via composer installation tool.",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "ezsystems/ezdemo-ls-extension",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -1120,6 +1332,8 @@
             "description": "[READ-ONLY] Subtree split from se7enxweb/ezwebin-ezpackage, for everyone to use via composer installation tool.",
             "default_branch": "master",
             "required": true,
+            "license": "other",
+            "upstream": "ezsystems/ezwebin-ls-extension",
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -1131,6 +1345,8 @@
             "description": "Converted Netgen media-site theme for Exponential Legacy / Exponential 6 - hand-maintained eZ4 templates, media design, template operators and siteaccess settings for the Fit & Healthy (primary site design) and the Bold (Second site design and content) demo websites (2-in-1 MultiSite DXP/CMS/CMF/WDF/IADF).",
             "default_branch": "main",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -1142,6 +1358,8 @@
             "description": "Exponential React - The Official Exponential React Design react_media for Exponential 6: the media design rendered by React (Node.js SSR plus hydration) from the API contract, with the PHP media design as fallback. This is a reference implemenetation designed to be copied and extended. Read our extensive developer documentation! Fork this package!",
             "default_branch": "main",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "kernel-composer-require"
             ]
@@ -1152,6 +1370,8 @@
             "description": "7x Exponential : Default Design Theme : Simple",
             "default_branch": "master",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "kernel-composer-require",
                 "official-status-supported"
@@ -1163,6 +1383,8 @@
             "description": "Typed tools for AI agents on the Exponential CMS: read tools, Exponential Tron's tools and their types, adapters for the Vercel AI SDK, LangChain.js and Mastra",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1173,6 +1395,8 @@
             "description": "Angular integration for the Exponential CMS: the client as a provider, queries that hydrate through TransferState, the page's purge tags (@exponentialcms/angular)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1183,6 +1407,8 @@
             "description": "The typed client of the Exponential feature sets, generated from the kernel's reference OpenAPI document",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1193,6 +1419,8 @@
             "description": "Astro integration for the Exponential CMS: content loader, webhook endpoint and cache tag header (@exponentialcms/astro)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1203,6 +1431,8 @@
             "description": "Sign users of an Exponential site, or any OpenID Connect provider, into apps: authorization code with PKCE where the site's own web form does login and two-step sign-in, single-flight token refresh, a browser redirect flow, a back end for front end with an encrypted HttpOnly cookie, and id_token validation with JWKS.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1213,6 +1443,8 @@
             "description": "Shared CI for the @exponentialcms TypeScript packages: the reusable package workflow, the cross-repo version and type sync check, and the internal pin updates",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1223,6 +1455,8 @@
             "description": "The content tree of an Exponential site as a shell: exp ls, cd, cat, find, grep, an interactive shell with live completion, completion for bash, zsh and fish",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1233,6 +1467,8 @@
             "description": "Typed, dependency-free TypeScript client for the Exponential CMS GraphQL API (@exponentialcms/client)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1243,6 +1479,8 @@
             "description": "Amiga (AmigaOS 3.x/4.x, MorphOS, AROS) C client of the Exponential CMS content REST API, generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1254,6 +1492,8 @@
             "description": "C client of the Exponential CMS content REST API (libexponentialcms): POSIX (libcurl or Mbed TLS), ESP-IDF, Zephyr, FreeRTOS + lwIP, generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1265,6 +1505,8 @@
             "description": "C++/WinRT client of the Exponential CMS content REST API (Windows.Web.Http, Windows.Data.Json, coroutines; CMake, MSBuild, vcpkg), generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1276,6 +1518,8 @@
             "description": "Dart client of the Exponential CMS content REST API, generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "other",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1287,6 +1531,8 @@
             "description": "DOS C client of the Exponential CMS content REST API (DJGPP, Watt-32, Mbed TLS), generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1298,6 +1544,8 @@
             "description": "The .NET (C#) client of the Exponential content REST API, generated from the kernel's OpenAPI contract (NuGet: ExponentialCMS.Client)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1309,6 +1557,8 @@
             "description": "Elixir and Erlang client of the Exponential CMS content REST API, generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1320,6 +1570,8 @@
             "description": "Go client of the Exponential CMS content REST API, generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1331,6 +1583,8 @@
             "description": "Native Haiku (C++, Network Kit) client of the Exponential CMS content REST API, generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1342,6 +1596,8 @@
             "description": "Kotlin and Java client of the Exponential CMS content REST API (Android and JVM), generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1353,6 +1609,8 @@
             "description": "Lua client of the Exponential CMS content REST API, generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1364,6 +1622,8 @@
             "description": "PHP client of the Exponential CMS content REST API, generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1375,6 +1635,8 @@
             "description": "Python client of the Exponential CMS content REST API, generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1386,6 +1648,8 @@
             "description": "C++/Qt (KDE) client of the Exponential CMS content REST API, generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1397,6 +1661,8 @@
             "description": "Ruby client of the Exponential CMS content REST API, generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1408,6 +1674,8 @@
             "description": "Rust client of the Exponential CMS content REST API, generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1419,6 +1687,8 @@
             "description": "Swift client of the Exponential CMS content REST API, generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1430,6 +1700,8 @@
             "description": "Typed TypeScript client of the Exponential CMS content REST API, generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1441,6 +1713,8 @@
             "description": "Vala/GObject (GNOME) client of the Exponential CMS content REST API, generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1452,6 +1726,8 @@
             "description": "WebAssembly (WASI 0.2) component of the Exponential CMS content REST API client, built from the Rust client on wasi-http",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1463,6 +1739,8 @@
             "description": "Win32 C client of the Exponential CMS content REST API for Windows 2000 to 11 (WinHTTP; Winsock + Mbed TLS for XP), generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1474,6 +1752,8 @@
             "description": "Zig client of the Exponential CMS content REST API, generated from the kernel's headless contract (OpenAPI 3.1)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1485,6 +1765,8 @@
             "description": "TypeScript types for the content classes of an Exponential CMS siteaccess (@exponentialcms/codegen)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1495,6 +1777,8 @@
             "description": "The shop of an Exponential site for any front end: exact money with the kernel's rounding, VAT per country, prices of ezprice and ezmultiprice fields, a basket, checkout, order and business-customer client over the proposed shop API, a back end for front end that keeps the basket token on the server and never trusts client totals, and Rea",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1505,6 +1789,8 @@
             "description": "Field value types and mutation value formats of the Exponential CMS GraphQL API (@exponentialcms/datatypes)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1515,6 +1801,8 @@
             "description": "Fresh 2 (Deno) integration for the Exponential CMS: a middleware with a query function on ctx.state that tags responses with the purge tags of every answer, the webhook handler and the draft preview handlers.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1525,6 +1813,8 @@
             "description": "Developer tools for the Exponential CMS TypeScript SDK, without a browser extension: a client middleware that records each request (cache tags, schema hash, request id, cache state, rate limit, error codes), an overlay element for development, and the exponential-devtools command line.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1535,6 +1825,8 @@
             "description": "Docusaurus 3 integration for the Exponential CMS: a plugin that loads content into global data, and an exporter that writes Markdown docs with escaped frontmatter and MDX-safe bodies, removing only files it wrote, after a complete walk.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1545,6 +1837,8 @@
             "description": "DuckDB extension: the content REST API of Exponential CMS sites as SQL table functions",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1555,6 +1849,8 @@
             "description": "Edge runtime integration for the Exponential CMS (Cloudflare Workers, Vercel and Netlify edge functions, Deno Deploy): the webhook fetch handler, query answers cached in the Cache API by purge tag, and tag purges for Cloudflare and Netlify.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1565,6 +1861,8 @@
             "description": "Electron integration for the Exponential CMS: the client and its API key stay in the main process, renderers run named operations of an allow-list over IPC, and the key is stored encrypted with safeStorage.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1575,6 +1873,8 @@
             "description": "Eleventy 3 integration for the Exponential CMS: rich text and image filters, an async shortcode, global data, and collections for _data files built on a cursor walk that fails the build instead of publishing a partial site.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1585,6 +1885,8 @@
             "description": "Ember integration for the Exponential CMS: plain-function template helpers for rich text and images, a deduplicating, tag-invalidated store for route model hooks, and live invalidation over subscriptions.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1595,6 +1897,8 @@
             "description": "Expo and React Native bindings for the Exponential CMS: native rich text, image sources and secure-store auth (@exponentialcms/expo)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1605,6 +1909,8 @@
             "description": "Forms of an Exponential site (information collection) for any front end: per-class form definitions, Zod and Valibot schemas generated from the content classes, validation by the kernel's own rules, submit with typed errors, a honeypot and idempotency keys, and adapters for React, Vue, Solid and Qwik.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1615,6 +1921,8 @@
             "description": "Gatsby 5 source plugin for the Exponential CMS: ExponentialContent nodes from a cursor walk that deletes nothing when it fails, explicit base types, and incremental builds through the plugin cache.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1625,6 +1933,8 @@
             "description": "Exponential Layouts (the page builder of the Exponential CMS) in React, Vue, Svelte and Astro: a typed layout, zone and block model, a block registry, zone linking and cache tags; and a click-to-edit overlay that writes drafts, updates the preview over postMessage without a reload, and publishes with a separate Publish button.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1635,6 +1945,8 @@
             "description": "Lit integration for the Exponential CMS: a reactive controller for queries that aborts on disconnect and drops stale answers, and rich text and image templates.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1645,6 +1957,8 @@
             "description": "An in-memory mock of Exponential's GraphQL API for unit and end-to-end tests: real GraphQL execution against the site's schema, fixture and generated content, mutations, cache tags, persisted queries, keys, faults, subscriptions and signed webhooks, with a fetch and an HTTP server.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1655,6 +1969,8 @@
             "description": "Next.js App Router integration for the Exponential CMS: revalidation by cache tags and draft previews (@exponentialcms/next)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1665,6 +1981,8 @@
             "description": "Node server integration for the Exponential CMS: the webhook route that drops cached pages on content changes, draft previews and CDN cache tags for Express, Fastify, Hono and NestJS, on shared raw-body and Web Request helpers.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1675,6 +1993,8 @@
             "description": "Nuxt integration for the Exponential CMS: query composable on useAsyncData and a tag index for the Nitro cache (@exponentialcms/nuxt)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1685,6 +2005,8 @@
             "description": "PostgreSQL foreign data wrapper for the Exponential CMS content REST API (Rust, pgrx)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1695,6 +2017,8 @@
             "description": "PowerShell module ExponentialCMS: read Exponential CMS sites through their content REST API, on the .NET client ExponentialCMS.Client (Windows PowerShell 5.1, PowerShell 7)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family",
                 "client-list"
@@ -1706,6 +2030,8 @@
             "description": "A typed query builder for the Exponential CMS GraphQL API (@exponentialcms/query)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1716,6 +2042,8 @@
             "description": "Qwik City integration for the Exponential CMS: queries in routeLoader$ with the purge tags of the page, the webhook end point as onPost and the draft preview routes as onGet.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1726,6 +2054,8 @@
             "description": "React bindings for the Exponential CMS: provider, query hook, rich text and image components (@exponentialcms/react)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1736,6 +2066,8 @@
             "description": "React Router 7 (framework mode) and Remix integration for the Exponential CMS: queries in loaders with the purge tags of the page, header merging for routes, the webhook action and the draft preview loaders.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1746,6 +2078,8 @@
             "description": "Live updates for front ends of an Exponential site: one shared SSE or WebSocket connection per tab or per browser, resumed with Last-Event-ID, and cache-tag invalidation that refetches exactly the queries an event made stale, with adapters for React, Vue, TanStack Query, SWR, Next.js, Nuxt and SvelteKit and a server relay for back ends fo",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1756,6 +2090,8 @@
             "description": "The rich text of the Exponential CMS as a typed tree, rendered to HTML, text or Markdown (@exponentialcms/richtext)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1766,6 +2102,8 @@
             "description": "SolidJS and SolidStart integration for the Exponential CMS: a query resource that aborts stale requests and exposes cache tags, webhook and preview routes, cache-tag headers for server functions, and safe rich text and image helpers.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1776,6 +2114,8 @@
             "description": "SvelteKit integration for the Exponential CMS: queries in load functions with the page's purge tags, the webhook route and draft previews (@exponentialcms/sveltekit)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1786,6 +2126,8 @@
             "description": "Tauri integration for the Exponential CMS: the web view's client sends requests through a Tauri command that adds the API key from the OS keyring on the Rust side, so the key never reaches the web view.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1796,6 +2138,8 @@
             "description": "VitePress integration for the Exponential CMS: data loaders for *.data.ts files and dynamic route paths with rich text as Markdown that VitePress's Vue compiler cannot misread, built on a cursor walk that fails the build when incomplete.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1806,6 +2150,8 @@
             "description": "Vue 3 integration for the Exponential CMS: a plugin that provides the client, a query composable that follows reactive variables and drops stale answers, and rich text and image components built with render functions.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1816,6 +2162,8 @@
             "description": "Framework-free custom elements for the Exponential CMS: <exp-node> fills a template with the text of a node, <exp-richtext> renders rich text safely and <exp-image> renders an image alias.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1826,6 +2174,8 @@
             "description": "Typed mutations of the Exponential CMS GraphQL API (@exponentialcms/write)",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "client-family"
             ]
@@ -1836,6 +2186,8 @@
             "description": "Scaffolds a React or Vue (Vite) app on the Exponential CMS that renders a typed query in about ten lines, and starts Exponential 6 with Velocity in a container for local development.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -1846,6 +2198,8 @@
             "description": "The Exponential App: read, edit and administer any Exponential site on iOS, Android, desktop and web. GPL-2.0-or-later.",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "curated",
                 "official-status-supported"
@@ -1857,6 +2211,8 @@
             "description": "A small Flutter content reader for an Exponential site, built on the generated Dart client exponentialcms_client",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -1867,6 +2223,8 @@
             "description": "Exponential Installer - The one Internet network aware command to install Exponential. Quickstart by default. Works fast in minutes!",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -1877,6 +2235,8 @@
             "description": "Template: build a static copy of an Exponential site with GitHub Actions and host it free on GitHub Pages",
             "default_branch": "main",
             "required": false,
+            "license": "other",
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -1887,6 +2247,8 @@
             "description": "Forks the official Exponential repositories into a GitHub organization or user account.",
             "default_branch": "main",
             "required": false,
+            "license": null,
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -1897,6 +2259,8 @@
             "description": "Exponential CMS PHP API documentation portal — Doxygen-generated class reference for LS, NS, and Basic editions",
             "default_branch": "main",
             "required": false,
+            "license": null,
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -1907,6 +2271,8 @@
             "description": "Official Exponential Core (Legacy 6.x) Documentation hosted at: https://doc.core.exponential.earth",
             "default_branch": "master",
             "required": false,
+            "license": "other",
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -1917,6 +2283,8 @@
             "description": "Official Exponential Platform (Exponential 6.x + Exponential Platform) Documentation hosted at: https://doc.exponential.earth",
             "default_branch": "main",
             "required": false,
+            "license": null,
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -1927,6 +2295,8 @@
             "description": "Official Exponential SDK (Legacy 6.x) Documentation hosted at: https://doc.sdk.exponential.earth",
             "default_branch": "master",
             "required": false,
+            "license": "other",
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -1937,6 +2307,8 @@
             "description": "Exponential documentation site: content classes, import of the static docs, Classic (doc2025) and Modern (doc2026) designs",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -1947,6 +2319,8 @@
             "description": "Exponential Awesome! A curated awesome list of Exponential CMS repositories, extensions and tools! (Sorry for the wait!)",
             "default_branch": "main",
             "required": false,
+            "license": "GFDL-1.3",
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -1957,6 +2331,8 @@
             "description": "Exponential Platform Awesome! A curated \"Awesome\" list of Exponential Platform repos, bundles for a Stable Internet + GNU/Linux/PHP/EXP/Platform. Platform is Symfony based CMS offering Libre/Open Source DXP Freedoms made free for everyone as equals. Sorry for the wait! Stable for your bundle development right now; Start shipping to prod in minutes!",
             "default_branch": "main",
             "required": false,
+            "license": "GFDL-1.3",
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -1967,6 +2343,8 @@
             "description": "Official Exponential (CMS) Documentation avaialable at: https://exponential.doc.exponential.earth and quick link: https://doc.exponential.earth",
             "default_branch": "master",
             "required": false,
+            "license": "other",
+            "upstream": "brookinsconsulting/doc.mirror.ezpublishlegacy.com",
             "sources": [
                 "curated"
             ]
@@ -1977,6 +2355,8 @@
             "description": "Exponential - Family of CMSs - Exponential Project Wiki Website Portal",
             "default_branch": "main",
             "required": false,
+            "license": null,
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -1987,6 +2367,8 @@
             "description": "The app market of Exponential: paid and free apps from partners, licenses, warranty, support and guarantees, payouts",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "curated",
                 "official-status-supported"
@@ -1998,6 +2380,8 @@
             "description": "The App Store of Exponential: find, install, update and roll back apps on every node, from the administration",
             "default_branch": "main",
             "required": true,
+            "license": "GPL-2.0",
+            "upstream": null,
             "sources": [
                 "curated",
                 "kernel-composer-require",
@@ -2010,6 +2394,8 @@
             "description": "Exponential package registry: a Packagist port with Composer v2 metadata, signed dist zips, private packages by license key, REST/GraphQL APIs, a web front and a CI hook per release",
             "default_branch": "main",
             "required": false,
+            "license": "other",
+            "upstream": null,
             "sources": [
                 "curated",
                 "official-status-supported"
@@ -2021,6 +2407,8 @@
             "description": "Exponential Community Project - Report an issue you see today! Join the discussions!",
             "default_branch": "main",
             "required": false,
+            "license": null,
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -2031,6 +2419,8 @@
             "description": "7x Exponential Velocity - The Pure-PHP Web server (Originally based on Qbix-Webserver engine). Outperforms traditional webservers like Apache, NGinX or PHP-FPM, FrankenPHP. Handle over 100x more traffic! EV provides improvements needed for speed, security, feature improvements to help all PHP users. Try the instant page display speed!",
             "default_branch": "main",
             "required": false,
+            "license": "MIT",
+            "upstream": "Qbix/webserver",
             "sources": [
                 "curated"
             ]
@@ -2041,6 +2431,8 @@
             "description": "Exponential - Family of CMSs - Exponential Project Website Portal",
             "default_branch": "main",
             "required": false,
+            "license": null,
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -2051,6 +2443,8 @@
             "description": "7x Exponential Package Server -  Installation / Addons Packages for Exponential CMS. Actively Maintained! This server is tied to the individual Exponential 6 Setup Wizard Installation Configuration Process used only once to install the software as designed. Users do not need to use this server outside the setup wizard usage.",
             "default_branch": "master",
             "required": false,
+            "license": null,
+            "upstream": "ezpublishlegacy/packages.ezpublishlegacy.com",
             "sources": [
                 "curated"
             ]
@@ -2061,6 +2455,8 @@
             "description": "Exponential - Family of CMSs - PHP Projects Forge Portal",
             "default_branch": "main",
             "required": false,
+            "license": null,
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -2071,6 +2467,8 @@
             "description": "Exponential - Family of CMSs - Share Exponential! Portal",
             "default_branch": "main",
             "required": false,
+            "license": null,
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -2081,6 +2479,8 @@
             "description": "7x Exponential Platform 3.2.9 CMS / DXP based on the last free versions of eZ Platform. Symfony / New Stack Only. No Exponential 6.x Legacy Support for this see Exponential Platform Legacy v3.x and v4.x and v5.x. https://platform.exponential.earth",
             "default_branch": "3.2",
             "required": false,
+            "license": "other",
+            "upstream": "ezsystems/ezplatform",
             "sources": [
                 "curated"
             ]
@@ -2091,6 +2491,8 @@
             "description": "7x Exponential Platform DXP Meta Package (v5/v4; Maintained by 7x; Provides Freedom Enabled Version of Ibexa DXP OSS) | https://platform.exponential.earth",
             "default_branch": "master",
             "required": false,
+            "license": "other",
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -2101,6 +2503,8 @@
             "description": "7x Exponential Platform DXP 2.0.0.2 (Skeleton; v5; Maintained by 7x; Provides Ibexa DXP OSS 5.0.6) Ready right now for installation, general use and website / store / blog / app development projects - https://platform.exponential.earth",
             "default_branch": "master",
             "required": false,
+            "license": "other",
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -2111,6 +2515,8 @@
             "description": "7x : Exponential Platform DXP Starter Distribution - EPDSD - The ready to run installation (Fine tuned for SQLite Database Usage With Composer vendor directory requirements provided). Currently In Public Beta. Stable. Try EPDSD Today it's has very fast page speeds ...",
             "default_branch": "main",
             "required": false,
+            "license": "other",
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -2121,6 +2527,8 @@
             "description": "Exponential Platform Legacy provides a clean distribution of Exponential Platform. Your supported if you start with v2, v3, v4, v5 GPL Stable with Exponential (Legacy) Included (now with SQLite support). Please fork this repository yourself! Project: https://platform.exponential.earth. Online Demo: https://platform.exponential.earth/demo",
             "default_branch": "master",
             "required": false,
+            "license": "other",
+            "upstream": "emodric/ezplatform-legacy",
             "sources": [
                 "curated"
             ]
@@ -2131,6 +2539,8 @@
             "description": "7x : Exponential Platform Legacy Starter Distribution - EPLSD - The ready to run installation of Exponential Platform v5 (Fine tuned for SQLite Database Usage With Composer vendor directory requirements provided). Currently In Public Beta. Stable. Try EPLSD Today it's has very fast page speeds ...",
             "default_branch": "main",
             "required": false,
+            "license": "other",
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -2141,6 +2551,8 @@
             "description": "7x Exponential Platform Nexus (CMS/DXP) is Platform v2/v3/v4/v5 + Exponential v6.x (Legacy) + Netgen Media Site + NG Layouts + Symfony 7.4/5.4/3.4 PHP 8.0-8.5 Compatibility. Fork, Clone and Download this new distribution of Exponential Platform! See: https://platform.exponential.earth",
             "default_branch": "master",
             "required": false,
+            "license": "other",
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -2151,6 +2563,8 @@
             "description": "7x : Exponential Platform Nexus Starter Distribution - EPNSD - The ready to run installation of Exponential 6.0.13 (Fine tuned for SQLite Database Usage With Composer vendor directory requirements provided). Currently In Public Beta. Stable. Try EPNSD Today it's has very fast page speeds ...",
             "default_branch": "main",
             "required": false,
+            "license": "other",
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -2161,6 +2575,8 @@
             "description": "7x : Exponential Starter Distribution - ESD - The ready to run installation of Exponential 6.0.13 (Fine tuned for SQLite Database Usage With Composer vendor directory requirements provided). Currently In Public Beta. Stable. Try ESD Today it's has very fast page speeds ...",
             "default_branch": "main",
             "required": false,
+            "license": "other",
+            "upstream": null,
             "sources": [
                 "curated"
             ]
@@ -2171,6 +2587,8 @@
             "description": "Exponential Basic v2.4.0.3: PHP 8.4/8.5.9 + Maintained by 7x : Content Management System Powered by Web Server + PHP + Database (MySQL, Postgresql, SQLite, Informix). Exponential Basic is the simple to us to use CMS Framework that is for everyone, educational purposes, personal use and worldwide general. GNU GPLv2+. https://basic.exponential.earth",
             "default_branch": "main",
             "required": false,
+            "license": "GPL-2.0",
+            "upstream": "brookinsconsulting/ezcommunity2",
             "sources": [
                 "curated"
             ]

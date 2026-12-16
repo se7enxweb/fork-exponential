@@ -2,7 +2,13 @@
     "name": "se7enxweb/fork-exponential",
     "description": "Fork the official Exponential repositories into a GitHub organization or user account, keep the forks in sync and report how far they are from upstream.",
     "type": "library",
-    "keywords": ["exponential", "github", "fork", "cli", "cms"],
+    "keywords": [
+        "exponential",
+        "github",
+        "fork",
+        "cli",
+        "cms"
+    ],
     "homepage": "https://github.com/se7enxweb/fork-exponential",
     "license": "GPL-2.0-or-later",
     "authors": [
@@ -22,6 +28,7 @@
         "ext-json": "*"
     },
     "require-dev": {
+        "justinrainbow/json-schema": "^5.3 || ^6.0",
         "phpunit/phpunit": "^9.6 || ^10.5 || ^11.5"
     },
     "autoload": {

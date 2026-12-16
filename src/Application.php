@@ -12,6 +12,7 @@ use Se7enxweb\ForkExponential\Command\ForkCommand;
 use Se7enxweb\ForkExponential\Command\ListCommand;
 use Se7enxweb\ForkExponential\Command\StatusCommand;
 use Se7enxweb\ForkExponential\Command\SyncCommand;
+use Se7enxweb\ForkExponential\Command\ValidateCommand;
 use Se7enxweb\ForkExponential\Console\Input;
 use Se7enxweb\ForkExponential\Console\Output;
 use Se7enxweb\ForkExponential\Console\UsageException;
@@ -69,8 +70,12 @@ final class Application
 
                 return ExitCode::SUCCESS;
             }
-            $catalog = Catalog::fromFile($input->option('data') ?? Catalog::defaultPath());
-            $needsToken = !in_array($input->command(), [null, 'list', 'help'], true) && !$input->flag('help');
+            $dataFile = $input->option('data') ?? Catalog::defaultPath();
+            if ($input->command() === 'validate' && !$input->flag('help')) {
+                return (new ValidateCommand($dataFile, $this->output))->execute($input);
+            }
+            $catalog = Catalog::fromFile($dataFile);
+            $needsToken = !in_array($input->command(), [null, 'list', 'help', 'validate'], true) && !$input->flag('help');
             $maxWait = $input->option('max-wait') ?? '300';
             if (!ctype_digit($maxWait)) {
                 throw new UsageException('--max-wait takes a number of seconds.');
@@ -137,6 +142,7 @@ final class Application
             new ForkCommand($catalog, $api, $targets, $this->output, new ForkService($api, $inspector)),
             new SyncCommand($catalog, $api, $targets, $this->output, new SyncService($api, $inspector)),
             new StatusCommand($catalog, $api, $targets, $this->output, new StatusService($api, $inspector)),
+            new ValidateCommand(Catalog::defaultPath(), $this->output),
         ];
         $byName = [];
         foreach ($commands as $command) {

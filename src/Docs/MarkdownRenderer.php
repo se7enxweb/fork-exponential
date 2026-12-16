@@ -37,7 +37,9 @@ final class MarkdownRenderer
             $catalog->owner()
         );
         $lines[] = '"Required" marks the repositories a working Exponential installation needs:';
-        $lines[] = 'the kernel and the packages its `composer.json` requires.';
+        $lines[] = 'the kernel and the packages its `composer.json` requires. "License" is what GitHub detects';
+        $lines[] = '(`other` when it cannot tell, `none` without a license file); check the `LICENSE` file of';
+        $lines[] = 'each repository before you redistribute it.';
         $lines[] = '';
         $lines[] = '| Group | Repositories | Required |';
         $lines[] = '|---|---:|---:|';
@@ -51,23 +53,31 @@ final class MarkdownRenderer
             $lines[] = '';
             $lines[] = sprintf('## <a id="%s"></a>%s (`%s`)', $group, self::GROUP_TITLES[$group] ?? $group, $group);
             $lines[] = '';
-            $lines[] = '| Repository | Default branch | Required | Description |';
-            $lines[] = '|---|---|---|---|';
+            $lines[] = '| Repository | Default branch | Required | License | Forked from | Description |';
+            $lines[] = '|---|---|---|---|---|---|';
             foreach ($catalog->all() as $repository) {
                 if ($repository->group() !== $group) {
                     continue;
                 }
+                $upstream = $repository->upstream();
                 $lines[] = sprintf(
-                    '| [%s](https://github.com/%s) | `%s` | %s | %s |',
+                    '| [%s](https://github.com/%s) | `%s` | %s | %s | %s | %s |',
                     $repository->name(),
                     $repository->fullName(),
                     $repository->defaultBranch(),
                     $repository->isRequired() ? 'yes' : '',
-                    str_replace(['|', "\n"], ['\\|', ' '], $repository->description())
+                    $repository->license() ?? 'none',
+                    $upstream === null ? '' : sprintf('[%s](https://github.com/%s)', $upstream, $upstream),
+                    self::cell($repository->description())
                 );
             }
         }
 
         return implode("\n", $lines) . "\n";
+    }
+
+    private static function cell(string $text): string
+    {
+        return str_replace(['|', "\r", "\n"], ['\\|', ' ', ' '], $text);
     }
 }
