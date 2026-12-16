@@ -162,6 +162,11 @@ Groups: `kernel`, `extensions`, `themes` (themes and site packages), `clients` (
 After editing it, run `composer docs` to regenerate `docs/official-repositories.md`; CI fails when the two
 disagree.
 
+## Documentation
+
+- eZpedia article: https://ezpedia.exponential.earth/en/exp/fork-exponential
+- Exponential documentation: https://doc.exponential.earth/exponential/6/technical-manual/installation/forking-the-official-repositories
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
