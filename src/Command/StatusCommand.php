@@ -33,7 +33,7 @@ final class StatusCommand extends RepositoryCommand
 
     public function usage(): string
     {
-        return 'status --target=<login> ' . self::SELECTION_USAGE . ' [--json]';
+        return 'status --target=<login> ' . self::SELECTION_USAGE . ' [--json] (read-only; --dry-run is accepted and changes nothing)';
     }
 
     protected function worksWithoutToken(): bool

@@ -43,6 +43,9 @@ final class SyncService
                 ? new Result($repository->fullName(), $fork, Outcome::UP_TO_DATE, $branch . ' is up to date', $details)
                 : new Result($repository->fullName(), $fork, Outcome::SYNCED, $branch . ' synced (' . $type . ')', $details);
         } catch (GitHubException $e) {
+            if ($e->isRateLimited()) {
+                throw $e;
+            }
             $message = $e->status() === 409
                 ? 'merge conflict: the fork has changes upstream cannot be merged into; sync it by hand'
                 : $e->getMessage();

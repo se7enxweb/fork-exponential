@@ -18,6 +18,13 @@ interface Command
     public function usage(): string;
 
     /**
+     * The long options this command accepts, besides the global ones.
+     *
+     * @return list<string>
+     */
+    public function options(): array;
+
+    /**
      * @return int an ExitCode constant
      */
     public function execute(Input $input): int;

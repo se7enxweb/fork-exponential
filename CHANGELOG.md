@@ -16,6 +16,12 @@ published version is never changed.
 - Added: `license` (as GitHub detects it) and `upstream` (the repository it was forked from) for every entry,
   and both as columns in `docs/official-repositories.md`.
 - Updated: the list carries a format `version` (1).
+- Added: exit codes 4 (rate limit used up for longer than `--max-wait`), 5 (GitHub unreachable or failing)
+  and 70 (internal error); a run that has to stop still reports the repositories it finished.
+- Added: `-q`/`--quiet`, `-v`/`--verbose`, `-vv`/`--debug` and `--log-file=<file>` (JSON lines). Diagnostics go
+  to standard error, results to standard output; every message is scrubbed of tokens.
+- Added: `--json` also covers errors and `--version`.
+- Updated: unknown or misplaced options are rejected, with a suggestion for typos.
 - Updated: the token class is now `GitHub\TokenProvider`; exit codes live in `ExitCode`.
 
 ## [0.1.0] - 2026-12-16

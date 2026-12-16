@@ -42,6 +42,9 @@ final class StatusService
                 ['branch' => $forkBranch, 'ahead_by' => $ahead, 'behind_by' => $behind]
             );
         } catch (GitHubException $e) {
+            if ($e->isRateLimited()) {
+                throw $e;
+            }
             return new Result($repository->fullName(), $fork, Outcome::FAILED, $e->getMessage());
         }
     }

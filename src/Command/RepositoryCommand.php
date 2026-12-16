@@ -10,6 +10,7 @@ use Se7enxweb\ForkExponential\Console\Input;
 use Se7enxweb\ForkExponential\Console\Output;
 use Se7enxweb\ForkExponential\Console\Reporter;
 use Se7enxweb\ForkExponential\Console\UsageException;
+use Se7enxweb\ForkExponential\ForkExponentialException;
 use Se7enxweb\ForkExponential\GitHub\GitHubApi;
 use Se7enxweb\ForkExponential\Model\Result;
 use Se7enxweb\ForkExponential\Model\Selection;
@@ -32,6 +33,11 @@ abstract class RepositoryCommand implements Command
     ) {
     }
 
+    public function options(): array
+    {
+        return ['target', 'group', 'exclude', 'prefix', 'suffix', 'all', 'required', 'dry-run', 'json'];
+    }
+
     final public function execute(Input $input): int
     {
         $login = $input->option('target');
@@ -46,8 +52,13 @@ abstract class RepositoryCommand implements Command
         $target = $this->resolveTarget($login);
 
         $reporter = new Reporter($this->output, $input->flag('json'));
-        foreach ($repositories as $repository) {
-            $reporter->add($this->process($repository, $target, $selection->forkName($repository), $input));
+        try {
+            foreach ($repositories as $repository) {
+                $reporter->add($this->process($repository, $target, $selection->forkName($repository), $input));
+            }
+        } catch (ForkExponentialException $e) {
+            // Rate limit or network trouble: stop, but still report what was done.
+            return $reporter->abort($this->name(), $input->flag('dry-run'), $e);
         }
 
         return $reporter->finish($this->name(), $input->flag('dry-run'));

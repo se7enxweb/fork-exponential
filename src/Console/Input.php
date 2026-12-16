@@ -9,6 +9,8 @@ namespace Se7enxweb\ForkExponential\Console;
  */
 final class Input
 {
+    private const SHORT = ['-h' => 'help', '-v' => 'verbose', '-vv' => 'debug', '-q' => 'quiet'];
+
     /**
      * @param array<string, string|bool> $options
      * @param list<string> $arguments
@@ -48,9 +50,12 @@ final class Input
                 $options[$name] = $value;
                 continue;
             }
-            if (!$onlyArguments && $token === '-h') {
-                $options['help'] = true;
+            if (!$onlyArguments && isset(self::SHORT[$token])) {
+                $options[self::SHORT[$token]] = true;
                 continue;
+            }
+            if (!$onlyArguments && strlen($token) > 1 && $token[0] === '-') {
+                throw new UsageException(sprintf('Unknown option %s.', $token));
             }
             if ($command === null) {
                 $command = $token;
@@ -113,6 +118,34 @@ final class Input
      */
     public function optionNames(): array
     {
-        return array_keys($this->options);
+        return array_map('strval', array_keys($this->options));
+    }
+
+    /**
+     * Rejects options nobody declared, with a suggestion for typos (--targt -> --target).
+     *
+     * @param list<string> $known
+     */
+    public function assertKnownOptions(array $known): void
+    {
+        foreach ($this->optionNames() as $name) {
+            if (in_array($name, $known, true)) {
+                continue;
+            }
+            $best = null;
+            $bestDistance = 3;
+            foreach ($known as $candidate) {
+                $distance = levenshtein($name, $candidate);
+                if ($distance < $bestDistance) {
+                    $best = $candidate;
+                    $bestDistance = $distance;
+                }
+            }
+            throw new UsageException(sprintf(
+                'Unknown option --%s%s.',
+                $name,
+                $best !== null ? ' (did you mean --' . $best . '?)' : ''
+            ));
+        }
     }
 }
