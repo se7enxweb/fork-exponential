@@ -4,11 +4,23 @@ declare(strict_types=1);
 
 namespace Se7enxweb\ForkExponential\Command;
 
+use Se7enxweb\ForkExponential\Catalog\Catalog;
+use Se7enxweb\ForkExponential\Catalog\Repository;
 use Se7enxweb\ForkExponential\Console\Input;
-use Se7enxweb\ForkExponential\GitHub\GitHubException;
+use Se7enxweb\ForkExponential\Console\Output;
+use Se7enxweb\ForkExponential\GitHub\GitHubApi;
+use Se7enxweb\ForkExponential\Model\Result;
+use Se7enxweb\ForkExponential\Model\Target;
+use Se7enxweb\ForkExponential\Service\SyncService;
+use Se7enxweb\ForkExponential\Service\TargetResolver;
 
-final class SyncCommand extends Command
+final class SyncCommand extends RepositoryCommand
 {
+    public function __construct(Catalog $catalog, GitHubApi $api, TargetResolver $targets, Output $output, private SyncService $service)
+    {
+        parent::__construct($catalog, $api, $targets, $output);
+    }
+
     public function name(): string
     {
         return 'sync';
@@ -21,52 +33,11 @@ final class SyncCommand extends Command
 
     public function usage(): string
     {
-        return 'sync --target=<login> (<name>... | --group=<groups> | --required | --all) [--exclude=<names>]'
-            . ' [--prefix=<p>] [--suffix=<s>] [--dry-run] [--json]';
+        return 'sync --target=<login> ' . self::SELECTION_USAGE . ' [--dry-run] [--json]';
     }
 
-    public function execute(Input $input): int
+    protected function process(Repository $repository, Target $target, string $forkName, Input $input): Result
     {
-        $target = $this->target($input);
-        $repositories = $this->selection($input);
-        $this->requireToken($input);
-
-        $results = [];
-        foreach ($repositories as $repository) {
-            $forkName = $this->forkName($input, $repository);
-            $result = ['repository' => $repository->fullName(), 'fork' => $target . '/' . $forkName];
-            try {
-                $fork = $this->api->hasToken() ? $this->api->getRepository($target, $forkName) : null;
-                if (!$this->api->hasToken()) {
-                    $result += ['result' => 'planned', 'message' => 'would sync ' . $target . '/' . $forkName];
-                } elseif ($fork === null) {
-                    $result += ['result' => 'missing', 'message' => 'no fork at ' . $target . '/' . $forkName];
-                } elseif (!$this->isForkOf($fork, $repository)) {
-                    $result += ['result' => 'failed', 'message' => $target . '/' . $forkName . ' is not a fork of ' . $repository->fullName()];
-                } else {
-                    $branch = (string) ($fork['default_branch'] ?? $repository->defaultBranch());
-                    $result['branch'] = $branch;
-                    if ($input->flag('dry-run')) {
-                        $result += ['result' => 'planned', 'message' => 'would sync ' . $branch];
-                    } else {
-                        $merge = $this->api->mergeUpstream($target, $forkName, $branch);
-                        $type = (string) ($merge['merge_type'] ?? 'none');
-                        $result['merge_type'] = $type;
-                        $result += $type === 'none'
-                            ? ['result' => 'up-to-date', 'message' => $branch . ' is up to date']
-                            : ['result' => 'synced', 'message' => $branch . ' synced (' . $type . ')'];
-                    }
-                }
-            } catch (GitHubException $e) {
-                $message = $e->status() === 409
-                    ? 'merge conflict: the fork has changes upstream cannot be merged into; sync it by hand'
-                    : $e->getMessage();
-                $result += ['result' => 'failed', 'message' => $message];
-            }
-            $this->report($input, $result);
-            $results[] = $result;
-        }
-
-        return $this->finish($input, 'sync', $results);
+        return $this->service->sync($repository, $target, $forkName, $input->flag('dry-run'));
     }
 }

@@ -7,7 +7,7 @@ namespace Se7enxweb\ForkExponential\Tests\Unit;
 use PHPUnit\Framework\TestCase;
 use Se7enxweb\ForkExponential\GitHub\GitHubApi;
 use Se7enxweb\ForkExponential\GitHub\GitHubException;
-use Se7enxweb\ForkExponential\GitHub\TokenResolver;
+use Se7enxweb\ForkExponential\GitHub\TokenProvider;
 use Se7enxweb\ForkExponential\Tests\Support\FakeHttpClient;
 
 final class GitHubApiTest extends TestCase
@@ -72,16 +72,16 @@ final class GitHubApiTest extends TestCase
         self::assertCount(3, $http->requests);
     }
 
-    public function testTokenResolverOrder(): void
+    public function testTokenProviderOrder(): void
     {
         $env = ['GITHUB_TOKEN' => '', 'GH_TOKEN' => ' from-gh-token '];
-        $resolver = new TokenResolver(static fn (string $n) => $env[$n] ?? false, static fn () => 'from-cli');
+        $resolver = new TokenProvider(static fn (string $n) => $env[$n] ?? false, static fn () => 'from-cli');
         self::assertSame('from-gh-token', $resolver->resolve());
 
-        $resolver = new TokenResolver(static fn (string $n) => false, static fn () => 'from-cli');
+        $resolver = new TokenProvider(static fn (string $n) => false, static fn () => 'from-cli');
         self::assertSame('from-cli', $resolver->resolve());
 
-        $resolver = new TokenResolver(static fn (string $n) => false, static fn () => null);
+        $resolver = new TokenProvider(static fn (string $n) => false, static fn () => null);
         self::assertNull($resolver->resolve());
     }
 }
