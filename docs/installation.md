@@ -1,6 +1,6 @@
 # Installation
 
-Requirements: PHP 8.0 to 8.5 with the `curl` and `json` extensions. No other runtime dependency.
+Requirements: PHP 8.0 to 8.6 with the `curl` and `json` extensions. No other runtime dependency.
 
 ## Composer (global)
 

@@ -28,7 +28,7 @@ phpstan analyse            # level 8
 php-cs-fixer fix --dry-run --diff
 ```
 
-CI runs them on PHP 8.0 to 8.5. Tests never talk to a real forge: `tests/Support/FakeHttpClient.php`
+CI runs them on PHP 8.0 to 8.6. Tests never talk to a real forge: `tests/Support/FakeHttpClient.php`
 answers from canned responses and records every request.
 
 ## Releases
