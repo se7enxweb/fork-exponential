@@ -49,7 +49,7 @@ use Se7enxweb\ForkExponential\Service\TargetResolver;
 
 final class Application
 {
-    public const VERSION = '0.4.0';
+    public const VERSION = '0.5.0';
 
     private const VALUE_OPTIONS = ['target', 'group', 'exclude', 'prefix', 'suffix', 'data', 'max-wait', 'log-file', 'concurrency', 'forge', 'forge-url', 'source-forge', 'source-url', 'source-owner', 'engine'];
 
