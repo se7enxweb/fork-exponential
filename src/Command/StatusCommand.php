@@ -4,30 +4,15 @@ declare(strict_types=1);
 
 namespace Se7enxweb\ForkExponential\Command;
 
-use Se7enxweb\ForkExponential\Catalog\Catalog;
 use Se7enxweb\ForkExponential\Catalog\Repository;
 use Se7enxweb\ForkExponential\Console\Input;
-use Se7enxweb\ForkExponential\Console\Output;
-use Se7enxweb\ForkExponential\Console\Prompt;
-use Se7enxweb\ForkExponential\GitHub\GitHubApi;
+use Se7enxweb\ForkExponential\Forge\Forge;
+use Se7enxweb\ForkExponential\Forge\SyncOptions;
 use Se7enxweb\ForkExponential\Model\Result;
 use Se7enxweb\ForkExponential\Model\Target;
-use Se7enxweb\ForkExponential\Service\StatusService;
-use Se7enxweb\ForkExponential\Service\TargetResolver;
 
 final class StatusCommand extends RepositoryCommand
 {
-    public function __construct(
-        Catalog $catalog,
-        GitHubApi $api,
-        TargetResolver $targets,
-        Output $output,
-        private StatusService $service,
-        ?Prompt $prompt = null
-    ) {
-        parent::__construct($catalog, $api, $targets, $output, $prompt);
-    }
-
     public function name(): string
     {
         return 'status';
@@ -35,18 +20,23 @@ final class StatusCommand extends RepositoryCommand
 
     public function summary(): string
     {
-        return 'Show how far each fork is ahead of or behind upstream';
+        return 'Show how far each fork is ahead of or behind upstream (or whether each mirror is current)';
     }
 
     public function usage(): string
     {
-        return 'status --target=<login> ' . self::SELECTION_USAGE . ' [--json] (read-only; --dry-run is accepted and changes nothing)';
+        return 'status --target=<login> ' . self::SELECTION_USAGE . ' [--source-forge=<forge> --source-url=<url> --source-owner=<owner>] [--forge=<forge> --forge-url=<url>]'
+            . ' [--engine=auto|api|git] [--all-branches] [--json] (read-only)';
     }
 
-    protected function prepare(array $items, Target $target, int $concurrency): void
+    public function options(): array
     {
-        parent::prepare($items, $target, $concurrency);
-        $this->service->prepare($items, $target, $concurrency);
+        return array_merge(parent::options(), ['engine', 'all-branches']);
+    }
+
+    protected function validate(Forge $forge, Input $input): void
+    {
+        new SyncOptions($input->option('engine') ?? 'auto', false, false, false, $input->flag('all-branches'));
     }
 
     protected function writes(): bool
@@ -59,8 +49,13 @@ final class StatusCommand extends RepositoryCommand
         return false;
     }
 
-    protected function process(Repository $repository, Target $target, string $forkName, Input $input): Result
+    protected function operation(): string
     {
-        return $this->service->status($repository, $target, $forkName);
+        return Forge::STATUS;
+    }
+
+    protected function process(Forge $forge, Repository $repository, Target $target, string $forkName, Input $input): Result
+    {
+        return $forge->status($repository, $target, $forkName, new SyncOptions($input->option('engine') ?? 'auto', false, false, false, $input->flag('all-branches')));
     }
 }

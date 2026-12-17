@@ -10,7 +10,7 @@ namespace Se7enxweb\ForkExponential\Model;
 final class Result
 {
     /**
-     * @param array<string, scalar|null> $details extra fields for --json (branch, ahead_by ...)
+     * @param array<string, mixed> $details extra fields for --json (branch, ahead_by, moves ...)
      */
     public function __construct(
         private string $repository,
@@ -50,7 +50,7 @@ final class Result
     }
 
     /**
-     * @return array<string, scalar|null>
+     * @return array<string, mixed>
      */
     public function details(): array
     {
@@ -58,7 +58,7 @@ final class Result
     }
 
     /**
-     * @return array<string, scalar|null>
+     * @return array<string, mixed>
      */
     public function toArray(): array
     {

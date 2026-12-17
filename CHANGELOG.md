@@ -3,6 +3,21 @@
 All notable changes to this project are documented here. Versions follow the tags on GitHub; a
 published version is never changed.
 
+## [Unreleased]
+
+- Added: any direction between GitHub and GitLab (gitlab.com or self-hosted): GitHub -> GitHub (forks),
+  GitHub -> GitLab (import with pull mirroring), GitLab -> GitLab (GitLab fork on one host, mirror across
+  hosts), GitLab -> GitHub (new repository filled with git push); Gitea and Forgejo as targets (pull
+  mirrors). New options `--source-forge`, `--source-url`, `--source-owner`, `--forge`, `--forge-url`.
+- Added: a git engine for re-syncing any pair: branches are classified as up to date, fast-forward, copy
+  ahead or diverged; only safe moves are pushed, always with `--force-with-lease`; diverged history is never
+  overwritten unless `--force-with-lease` is given; `--two-way` pushes a copy that is ahead back to the
+  source; every result says what moved. `--engine=auto|api|git`, `--all-branches`.
+- Added: GitHub fork sync checks for divergence before merge-upstream and refuses it unless `--merge`; a fork
+  that is already current costs no write.
+- Added: GitLab tokens from `GITLAB_TOKEN` (target), `GITLAB_SOURCE_TOKEN` (source) or `glab`; Gitea and
+  Forgejo tokens from `GITEA_TOKEN` and `FORGEJO_TOKEN`. Every token only goes to its own host, also for git.
+
 ## [0.3.0] - 2026-12-16
 
 - Added: concurrent reads for `fork`, `sync` and `status` through `curl_multi` (`--concurrency=<n>`, 1 to 32,

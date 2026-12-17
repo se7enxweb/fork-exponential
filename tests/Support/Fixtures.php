@@ -10,6 +10,12 @@ use Se7enxweb\ForkExponential\Console\Output;
 
 final class Fixtures
 {
+    /** @var array<string, string> environment seen by the application in run() (forge tokens) */
+    public static array $env = [];
+
+    /** git used by the application in run(); a fresh fake when null */
+    public static ?FakeGitRunner $git = null;
+
     /**
      * @return array<mixed>
      */
@@ -73,7 +79,8 @@ final class Fixtures
         $err = fopen('php://memory', 'w+');
         assert(is_resource($out) && is_resource($err));
         $app = new Application($http, static fn () => $token, new Output($out, $err), static function (): void {
-        }, null, $in);
+        }, null, $in, static fn (string $name) => self::$env[$name] ?? false);
+        $app = $app->withGit(self::$git ?? new FakeGitRunner())->withGlab(static fn (string $host): ?string => null);
         $code = $app->run(array_merge(['fork-exponential'], $args));
         rewind($out);
         rewind($err);
