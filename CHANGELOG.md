@@ -3,6 +3,15 @@
 All notable changes to this project are documented here. Versions follow the tags on GitHub; a
 published version is never changed.
 
+## [Unreleased]
+
+- Added: concurrent reads for `fork`, `sync` and `status` through `curl_multi` (`--concurrency=<n>`, 1 to 32,
+  default 8): every fork is looked up at once, and `status` fetches all comparisons at once. Writes (fork,
+  merge-upstream) stay one at a time.
+- Added: GitHub answers with an ETag are kept between runs in `$XDG_CACHE_HOME/fork-exponential`
+  (or `~/.cache/fork-exponential`, private permissions); the next run asks conditionally and a 304 costs no
+  quota. `--no-cache` turns it off.
+
 ## [0.2.0] - 2026-12-16
 
 - Updated: commands are thin; the work moved into services (`ForkService`, `SyncService`, `StatusService`,

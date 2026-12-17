@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Se7enxweb\ForkExponential\Tests\Support;
 
-use Se7enxweb\ForkExponential\Http\HttpClient;
+use Se7enxweb\ForkExponential\Http\ConcurrentHttpClient;
 use Se7enxweb\ForkExponential\Http\HttpException;
 use Se7enxweb\ForkExponential\Http\Response;
 
@@ -12,13 +12,16 @@ use Se7enxweb\ForkExponential\Http\Response;
  * Answers requests from a script of canned responses and records every request.
  * No request ever leaves the process.
  */
-final class FakeHttpClient implements HttpClient
+final class FakeHttpClient implements ConcurrentHttpClient
 {
     /** @var array<string, list<Response>> */
     private array $responses = [];
 
     /** @var array<string, int> */
     private array $failures = [];
+
+    /** @var list<int> sizes of the batches sent through requestMany() */
+    public array $batches = [];
 
     /** @var list<array{method: string, url: string, headers: array<string, string>, body: ?string}> */
     public array $requests = [];
@@ -75,5 +78,20 @@ final class FakeHttpClient implements HttpClient
     public function requestsFor(string $method): array
     {
         return array_values(array_filter($this->requests, static fn (array $r) => $r['method'] === $method));
+    }
+
+    public function requestMany(array $requests, int $concurrency): array
+    {
+        $this->batches[] = count($requests);
+        $results = [];
+        foreach ($requests as $request) {
+            try {
+                $results[] = $this->request($request->method(), $request->url(), $request->headers(), $request->body());
+            } catch (HttpException $e) {
+                $results[] = $e;
+            }
+        }
+
+        return $results;
     }
 }

@@ -35,7 +35,7 @@ abstract class RepositoryCommand implements Command
 
     public function options(): array
     {
-        return ['target', 'group', 'exclude', 'prefix', 'suffix', 'all', 'required', 'dry-run', 'json'];
+        return ['target', 'group', 'exclude', 'prefix', 'suffix', 'all', 'required', 'dry-run', 'json', 'concurrency'];
     }
 
     final public function execute(Input $input): int
@@ -50,11 +50,22 @@ abstract class RepositoryCommand implements Command
             throw new AuthenticationRequired();
         }
         $target = $this->resolveTarget($login);
+        $concurrency = $input->option('concurrency') ?? '8';
+        if (!ctype_digit($concurrency) || (int) $concurrency < 1 || (int) $concurrency > 32) {
+            throw new UsageException('--concurrency takes a number from 1 to 32.');
+        }
+        $items = [];
+        foreach ($repositories as $repository) {
+            $items[] = [$repository, $selection->forkName($repository)];
+        }
 
         $reporter = new Reporter($this->output, $input->flag('json'));
         try {
-            foreach ($repositories as $repository) {
-                $reporter->add($this->process($repository, $target, $selection->forkName($repository), $input));
+            if ($target->isVerified()) {
+                $this->prepare($items, $target, (int) $concurrency);
+            }
+            foreach ($items as [$repository, $forkName]) {
+                $reporter->add($this->process($repository, $target, $forkName, $input));
             }
         } catch (ForkExponentialException $e) {
             // Rate limit or network trouble: stop, but still report what was done.
@@ -67,6 +78,21 @@ abstract class RepositoryCommand implements Command
     protected function resolveTarget(string $login): Target
     {
         return $this->targets->resolveForReading($login);
+    }
+
+    /**
+     * Runs the read-only part of the work for all repositories at once, before
+     * the one-by-one loop. Default: look up every fork concurrently.
+     *
+     * @param list<array{0: Repository, 1: string}> $items
+     */
+    protected function prepare(array $items, Target $target, int $concurrency): void
+    {
+        $pairs = [];
+        foreach ($items as [, $forkName]) {
+            $pairs[] = [$target->login(), $forkName];
+        }
+        $this->api->prefetchRepositories($pairs, $concurrency);
     }
 
     /**

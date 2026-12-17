@@ -36,6 +36,12 @@ final class StatusCommand extends RepositoryCommand
         return 'status --target=<login> ' . self::SELECTION_USAGE . ' [--json] (read-only; --dry-run is accepted and changes nothing)';
     }
 
+    protected function prepare(array $items, Target $target, int $concurrency): void
+    {
+        parent::prepare($items, $target, $concurrency);
+        $this->service->prepare($items, $target, $concurrency);
+    }
+
     protected function worksWithoutToken(): bool
     {
         return false;
