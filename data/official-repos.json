@@ -312,7 +312,7 @@
         {
             "name": "exponential-php-floor",
             "group": "kernel",
-            "description": "PHP-version floor metapackage for Exponential 6.0.15+: selects dependency versions that work on each PHP from 7.4 to 8.5",
+            "description": "PHP-version floor metapackage for Exponential 6.0.15+: selects dependency versions that work on each PHP from 7.4 to 8.6",
             "default_branch": "main",
             "required": true,
             "license": null,
@@ -1218,7 +1218,7 @@
         {
             "name": "ticketsystem",
             "group": "extensions",
-            "description": "Help desk ticket solution for Exponential. Based on an original xrow extension ported upgraded. Exponential 6, PHP 8.0-8.5, GPL v2 or later.",
+            "description": "Help desk ticket solution for Exponential. Based on an original xrow extension ported upgraded. Exponential 6, PHP 8.0 to 8.6, GPL v2 or later.",
             "default_branch": "main",
             "required": false,
             "license": "GPL-2.0",
@@ -2584,7 +2584,7 @@
         {
             "name": "exponentialbasic",
             "group": "distributions",
-            "description": "Exponential Basic v2.4.0.3: PHP 8.4/8.5.9 + Maintained by 7x : Content Management System Powered by Web Server + PHP + Database (MySQL, Postgresql, SQLite, Informix). Exponential Basic is the simple to us to use CMS Framework that is for everyone, educational purposes, personal use and worldwide general. GNU GPLv2+. https://basic.exponential.earth",
+            "description": "Exponential Basic v2.4.0.3: PHP 7.4 to 8.6 + Maintained by 7x : Content Management System Powered by Web Server + PHP + Database (MySQL, Postgresql, SQLite, Informix). Exponential Basic is the simple to us to use CMS Framework that is for everyone, educational purposes, personal use and worldwide general. GNU GPLv2+. https://basic.exponential.earth",
             "default_branch": "main",
             "required": false,
             "license": "GPL-2.0",
