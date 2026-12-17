@@ -22,6 +22,8 @@ final class Result
         if (!Outcome::isKnown($outcome)) {
             throw new \InvalidArgumentException(sprintf('Unknown outcome "%s".', $outcome));
         }
+        // Messages can quote API answers; never let them carry terminal control sequences.
+        $this->message = self::printable($message);
     }
 
     public function repository(): string
@@ -68,5 +70,13 @@ final class Result
             'result' => $this->outcome,
             'message' => $this->message,
         ] + $this->details;
+    }
+
+    /**
+     * Removes control characters (including ESC, so no terminal escape sequences) from text that came from outside.
+     */
+    public static function printable(string $text): string
+    {
+        return (string) preg_replace('/[\x00-\x08\x0B-\x1F\x7F]/', '', $text);
     }
 }

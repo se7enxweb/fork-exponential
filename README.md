@@ -10,6 +10,8 @@ clients, apps, documentation and infrastructure. `fork-exponential` knows the of
 [`docs/official-repositories.md`](docs/official-repositories.md)) so you can fork exactly the part you
 need in one command, and keep it current later with another.
 
+The full documentation is in [`docs/`](docs/index.md).
+
 ## Install
 
 Needs PHP 8.0 to 8.5 with the `curl` and `json` extensions.
@@ -55,6 +57,7 @@ fork-exponential sync --required --target=my-org             # merge upstream in
 | `status` | Shows how many commits each fork is ahead of and behind upstream. |
 | `validate` | Checks the repository list (or `--data=<file>`) against the schema. |
 | `completion <shell>` | Prints a completion script for `bash`, `zsh` or `fish`. |
+| `doctor` | Checks PHP, curl, the token (kind, account, scopes) and the rate limit. |
 | `help [command]` | Usage. |
 
 **Selecting repositories** (`fork`, `sync`, `status`): name them (`fork-exponential fork ezfind expui ...`), or use
@@ -202,6 +205,10 @@ deliberately no `--token` option, because command-line arguments are visible to 
   *Administration: read and write* (creating forks), *Contents: read and write* (syncing) and
   *Metadata: read*.
 - **`gh` CLI:** the default `gh auth login` scopes are enough.
+
+Before `fork` changes anything it checks the token's scopes, and `fork-exponential doctor` shows the
+token kind, account, scopes and remaining rate limit (never the token). See
+[docs/authentication.md](docs/authentication.md) and [docs/security.md](docs/security.md).
 
 `list` and `--dry-run` work without any token.
 

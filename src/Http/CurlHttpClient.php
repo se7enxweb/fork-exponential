@@ -89,6 +89,8 @@ final class CurlHttpClient implements ConcurrentHttpClient
         }
         $id = spl_object_id($handle);
         $this->headers[$id] = [];
+        // The stub's per-option shape is stricter than curl itself (an empty CURLOPT_ENCODING means "any").
+        // @phpstan-ignore argument.type
         curl_setopt_array($handle, [
             CURLOPT_CUSTOMREQUEST => $request->method(),
             CURLOPT_RETURNTRANSFER => true,
@@ -99,6 +101,9 @@ final class CurlHttpClient implements ConcurrentHttpClient
             CURLOPT_ENCODING => '',
             CURLOPT_HTTP_VERSION => defined('CURL_HTTP_VERSION_2TLS') ? CURL_HTTP_VERSION_2TLS : CURL_HTTP_VERSION_1_1,
             CURLOPT_PROTOCOLS => CURLPROTO_HTTPS | CURLPROTO_HTTP,
+            CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS,
+            CURLOPT_SSL_VERIFYPEER => true,
+            CURLOPT_SSL_VERIFYHOST => 2,
             CURLOPT_HEADERFUNCTION => function ($ch, string $line) use ($id): int {
                 $parts = explode(':', $line, 2);
                 if (count($parts) === 2) {
