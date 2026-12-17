@@ -34,7 +34,7 @@ use Se7enxweb\ForkExponential\Service\TargetResolver;
 
 final class Application
 {
-    public const VERSION = '0.2.0';
+    public const VERSION = '0.3.0';
 
     private const VALUE_OPTIONS = ['target', 'group', 'exclude', 'prefix', 'suffix', 'data', 'max-wait', 'log-file', 'concurrency'];
 
