@@ -13,12 +13,12 @@ use Se7enxweb\ForkExponential\Console\Prompt;
 use Se7enxweb\ForkExponential\Console\Reporter;
 use Se7enxweb\ForkExponential\Console\UsageException;
 use Se7enxweb\ForkExponential\ExitCode;
+use Se7enxweb\ForkExponential\Forge\Forge;
+use Se7enxweb\ForkExponential\Forge\ForgeSelector;
 use Se7enxweb\ForkExponential\ForkExponentialException;
-use Se7enxweb\ForkExponential\GitHub\GitHubApi;
 use Se7enxweb\ForkExponential\Model\Result;
 use Se7enxweb\ForkExponential\Model\Selection;
 use Se7enxweb\ForkExponential\Model\Target;
-use Se7enxweb\ForkExponential\Service\TargetResolver;
 
 /**
  * Shared flow of fork, sync and status: select repositories, resolve the target,
@@ -30,8 +30,7 @@ abstract class RepositoryCommand implements Command
 
     public function __construct(
         protected Catalog $catalog,
-        protected GitHubApi $api,
-        protected TargetResolver $targets,
+        protected ForgeSelector $forges,
         protected Output $output,
         protected ?Prompt $prompt = null
     ) {
@@ -39,15 +38,17 @@ abstract class RepositoryCommand implements Command
 
     public function options(): array
     {
-        return ['target', 'group', 'exclude', 'prefix', 'suffix', 'all', 'required', 'dry-run', 'json', 'concurrency', 'interactive', 'yes'];
+        return ['target', 'group', 'exclude', 'prefix', 'suffix', 'all', 'required', 'dry-run', 'json', 'concurrency', 'interactive', 'yes', 'forge', 'forge-url', 'source-forge', 'source-url', 'source-owner'];
     }
 
     final public function execute(Input $input): int
     {
         $login = $input->option('target');
         if ($login === null) {
-            throw new UsageException('Give the GitHub organization or user to work on: --target=<login>.');
+            throw new UsageException('Give the organization, group or user that holds the copies: --target=<login>.');
         }
+        $forge = $this->forges->select($input);
+        $this->validate($forge, $input);
         $selection = Selection::fromInput($input);
         $interactive = $input->flag('interactive') && !$input->flag('json');
         $prompt = $interactive ? $this->prompt : null;
@@ -58,17 +59,17 @@ abstract class RepositoryCommand implements Command
             $selection = (new InteractiveSelection($this->catalog, $this->output, $prompt))->choose($selection);
         }
         $repositories = $selection->apply($this->catalog);
-        if (!$this->api->hasToken() && (!$input->flag('dry-run') || !$this->worksWithoutToken())) {
-            throw new AuthenticationRequired();
+        if (!$forge->canAuthenticate() && (!$input->flag('dry-run') || !$this->worksWithoutToken())) {
+            throw new AuthenticationRequired($forge->name());
         }
-        $target = $this->resolveTarget($login);
+        $target = $forge->resolveTarget($login, $this->operation() === Forge::FORK);
         $concurrency = $input->option('concurrency') ?? '8';
         if (!ctype_digit($concurrency) || (int) $concurrency < 1 || (int) $concurrency > 32) {
             throw new UsageException('--concurrency takes a number from 1 to 32.');
         }
         $items = [];
         foreach ($repositories as $repository) {
-            $items[] = [$repository, $selection->forkName($repository)];
+            $items[] = [$forge->source()->apply($repository), $selection->forkName($repository)];
         }
 
         if ($prompt !== null && $this->writes() && !$input->flag('dry-run') && !$input->flag('yes')) {
@@ -83,11 +84,11 @@ abstract class RepositoryCommand implements Command
         $reporter = new Reporter($this->output, $input->flag('json'));
         try {
             if ($target->isVerified()) {
-                $this->prepare($items, $target, (int) $concurrency);
+                $forge->prepare($this->operation(), $items, $target, (int) $concurrency);
             }
             foreach ($items as $i => [$repository, $forkName]) {
                 $reporter->progress($i + 1, count($items), $repository->fullName());
-                $reporter->add($this->process($repository, $target, $forkName, $input));
+                $reporter->add($this->process($forge, $repository, $target, $forkName, $input));
             }
         } catch (ForkExponentialException $e) {
             // Rate limit or network trouble: stop, but still report what was done.
@@ -97,24 +98,11 @@ abstract class RepositoryCommand implements Command
         return $reporter->finish($this->name(), $input->flag('dry-run'));
     }
 
-    protected function resolveTarget(string $login): Target
-    {
-        return $this->targets->resolveForReading($login);
-    }
-
     /**
-     * Runs the read-only part of the work for all repositories at once, before
-     * the one-by-one loop. Default: look up every fork concurrently.
-     *
-     * @param list<array{0: Repository, 1: string}> $items
+     * Checks command options that depend on the forge, before anything runs.
      */
-    protected function prepare(array $items, Target $target, int $concurrency): void
+    protected function validate(Forge $forge, Input $input): void
     {
-        $pairs = [];
-        foreach ($items as [, $forkName]) {
-            $pairs[] = [$target->login(), $forkName];
-        }
-        $this->api->prefetchRepositories($pairs, $concurrency);
     }
 
     /**
@@ -133,5 +121,10 @@ abstract class RepositoryCommand implements Command
         return true;
     }
 
-    abstract protected function process(Repository $repository, Target $target, string $forkName, Input $input): Result;
+    /**
+     * Forge::FORK, Forge::SYNC or Forge::STATUS.
+     */
+    abstract protected function operation(): string;
+
+    abstract protected function process(Forge $forge, Repository $repository, Target $target, string $forkName, Input $input): Result;
 }

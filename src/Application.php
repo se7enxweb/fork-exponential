@@ -18,6 +18,20 @@ use Se7enxweb\ForkExponential\Console\Output;
 use Se7enxweb\ForkExponential\Console\Prompt;
 use Se7enxweb\ForkExponential\Console\Redactor;
 use Se7enxweb\ForkExponential\Console\UsageException;
+use Se7enxweb\ForkExponential\Forge\Forge;
+use Se7enxweb\ForkExponential\Forge\ForgeClient;
+use Se7enxweb\ForkExponential\Forge\ForgeSelector;
+use Se7enxweb\ForkExponential\Forge\GiteaForge;
+use Se7enxweb\ForkExponential\Forge\GitHubForge;
+use Se7enxweb\ForkExponential\Forge\GitHubSourceReader;
+use Se7enxweb\ForkExponential\Forge\GitLabForge;
+use Se7enxweb\ForkExponential\Forge\GitLabSourceReader;
+use Se7enxweb\ForkExponential\Forge\GlabToken;
+use Se7enxweb\ForkExponential\Forge\Source;
+use Se7enxweb\ForkExponential\Git\Credentials;
+use Se7enxweb\ForkExponential\Git\GitRunner;
+use Se7enxweb\ForkExponential\Git\PairSync;
+use Se7enxweb\ForkExponential\Git\ProcessGitRunner;
 use Se7enxweb\ForkExponential\GitHub\GitHubApi;
 use Se7enxweb\ForkExponential\GitHub\RetryPolicy;
 use Se7enxweb\ForkExponential\GitHub\TokenProvider;
@@ -34,9 +48,9 @@ use Se7enxweb\ForkExponential\Service\TargetResolver;
 
 final class Application
 {
-    public const VERSION = '0.3.0';
+    public const VERSION = '0.4.0';
 
-    private const VALUE_OPTIONS = ['target', 'group', 'exclude', 'prefix', 'suffix', 'data', 'max-wait', 'log-file', 'concurrency'];
+    private const VALUE_OPTIONS = ['target', 'group', 'exclude', 'prefix', 'suffix', 'data', 'max-wait', 'log-file', 'concurrency', 'forge', 'forge-url', 'source-forge', 'source-url', 'source-owner', 'engine'];
 
     private const GLOBAL_OPTIONS = ['data', 'max-wait', 'help', 'version', 'json', 'verbose', 'debug', 'quiet', 'log-file', 'no-cache', 'color', 'no-color'];
 
@@ -48,11 +62,44 @@ final class Application
 
     private Redactor $redactor;
 
+    /** @var callable(string): (string|false) */
+    private $env;
+
+    private GitRunner $git;
+
+    /** @var callable(string): ?string reads a GitLab token from the glab CLI for a host */
+    private $glab;
+
+    /**
+     * Another git runner (tests use a scripted one).
+     */
+    public function withGit(GitRunner $git): self
+    {
+        $copy = clone $this;
+        $copy->git = $git;
+
+        return $copy;
+    }
+
+    /**
+     * Another way to ask glab for a GitLab token (tests pass a closure).
+     *
+     * @param callable(string): ?string $glab
+     */
+    public function withGlab(callable $glab): self
+    {
+        $copy = clone $this;
+        $copy->glab = $glab;
+
+        return $copy;
+    }
+
     /**
      * @param callable(): ?string $tokenProvider
      * @param callable(int): void|null $sleeper waits between retries; tests pass a no-op
      * @param string|null $cacheDirectory where ETag answers are kept between runs; null keeps them in memory
      * @param resource|null $stdin answers for --interactive; null asks the terminal, if there is one
+     * @param callable(string): (string|false)|null $env reads GITLAB_TOKEN, GITEA_TOKEN, FORGEJO_TOKEN; default getenv
      */
     public function __construct(
         private HttpClient $http,
@@ -60,8 +107,12 @@ final class Application
         private Output $output,
         ?callable $sleeper = null,
         private ?string $cacheDirectory = null,
-        private $stdin = null
+        private $stdin = null,
+        ?callable $env = null
     ) {
+        $this->env = $env ?? static fn (string $name) => getenv($name);
+        $this->git = new ProcessGitRunner();
+        $this->glab = [GlabToken::class, 'read'];
         $this->tokenProvider = $tokenProvider;
         $this->sleeper = $sleeper;
         $this->redactor = new Redactor();
@@ -129,8 +180,10 @@ final class Application
         $cache = $this->cacheDirectory !== null && !$input->flag('no-cache')
             ? new FileEtagCache($this->cacheDirectory)
             : new MemoryEtagCache();
-        $api = new GitHubApi(new LoggingHttpClient($this->http, $logger), $token, new RetryPolicy(3, (int) $maxWait), $cache, $this->sleeper);
-        $commands = $this->commands($catalog, $api, $dataFile);
+        $http = new LoggingHttpClient($this->http, $logger);
+        $retry = new RetryPolicy(3, (int) $maxWait);
+        $api = new GitHubApi($http, $token, $retry, $cache, $this->sleeper);
+        $commands = $this->commands($catalog, $api, $dataFile, $this->forges($api, $http, $retry, $token));
 
         if ($name === null || $name === 'help') {
             return $this->help($commands, $input->arguments()[0] ?? null);
@@ -199,16 +252,14 @@ final class Application
      *
      * @return array<string, Command>
      */
-    private function commands(Catalog $catalog, GitHubApi $api, string $dataFile): array
+    private function commands(Catalog $catalog, GitHubApi $api, string $dataFile, ForgeSelector $forges): array
     {
-        $inspector = new ForkInspector($api);
-        $targets = new TargetResolver($api);
         $prompt = $this->prompt();
         $commands = [
             new ListCommand($catalog, $this->output),
-            new ForkCommand($catalog, $api, $targets, $this->output, new ForkService($api, $inspector), $prompt),
-            new SyncCommand($catalog, $api, $targets, $this->output, new SyncService($api, $inspector), $prompt),
-            new StatusCommand($catalog, $api, $targets, $this->output, new StatusService($api, $inspector), $prompt),
+            new ForkCommand($catalog, $forges, $this->output, $prompt),
+            new SyncCommand($catalog, $forges, $this->output, $prompt),
+            new StatusCommand($catalog, $forges, $this->output, $prompt),
             new ValidateCommand($dataFile, $this->output),
         ];
         $byName = [];
@@ -220,6 +271,77 @@ final class Application
         $byName['completion'] = new CompletionCommand($options, $this->output);
 
         return $byName;
+    }
+
+    /**
+     * Sources (GitHub, GitLab) and target forges (GitHub, GitLab, Gitea, Forgejo),
+     * each built only when selected. Every token is tied to its own host: in API
+     * headers and in the git credentials alike.
+     */
+    private function forges(GitHubApi $api, HttpClient $http, RetryPolicy $retry, ?string $githubToken): ForgeSelector
+    {
+        $credentials = new Credentials();
+        $credentials->add('https://github.com', 'x-access-token', $githubToken);
+        $workRoot = $this->cacheDirectory !== null
+            ? dirname($this->cacheDirectory) . '/git'
+            : sys_get_temp_dir() . '/fork-exponential-git-' . (function_exists('posix_getuid') ? posix_getuid() : 'user');
+        $pairs = new PairSync($this->git, $credentials, $workRoot);
+
+        $client = function (string $url, ?string $token, string $header, string $prefix, string $gitUser) use ($http, $retry, $credentials): ForgeClient {
+            $this->redactor->addSecret($token);
+            $credentials->add($url, $gitUser, $token);
+
+            return new ForgeClient($http, $url, $token === null ? [] : [$header => $prefix . $token], $retry, $this->sleeper);
+        };
+        $gitlab = function (string $url, string $variable) use ($client): ForgeClient {
+            $host = (string) parse_url($url, PHP_URL_HOST);
+
+            return $client($url, $this->secret($variable) ?? ($this->glab)($host), 'PRIVATE-TOKEN', '', 'oauth2');
+        };
+        $inspector = new ForkInspector($api);
+
+        return new ForgeSelector(
+            [
+                'github' => static fn (?string $url, Source $source): Forge => new GitHubForge(
+                    $source,
+                    $pairs,
+                    $api,
+                    new TargetResolver($api),
+                    new ForkService($api, $inspector),
+                    new SyncService($api, $inspector),
+                    new StatusService($api, $inspector)
+                ),
+                'gitlab' => static fn (?string $url, Source $source): Forge => new GitLabForge($source, $pairs, $gitlab((string) $url, 'GITLAB_TOKEN')),
+                'gitea' => fn (?string $url, Source $source): Forge => new GiteaForge(
+                    $source,
+                    $pairs,
+                    $client((string) $url, $this->secret('GITEA_TOKEN'), 'Authorization', 'token ', 'oauth2'),
+                    'gitea'
+                ),
+                'forgejo' => fn (?string $url, Source $source): Forge => new GiteaForge(
+                    $source,
+                    $pairs,
+                    $client((string) $url, $this->secret('FORGEJO_TOKEN') ?? $this->secret('GITEA_TOKEN'), 'Authorization', 'token ', 'oauth2'),
+                    'forgejo'
+                ),
+            ],
+            [
+                'github' => static fn (?string $url, ?string $owner): Source => new Source('github', 'https://github.com', $owner, new GitHubSourceReader($api)),
+                'gitlab' => static fn (?string $url, ?string $owner): Source => new Source(
+                    'gitlab',
+                    (string) $url,
+                    $owner,
+                    new GitLabSourceReader($gitlab((string) $url, 'GITLAB_SOURCE_TOKEN'))
+                ),
+            ]
+        );
+    }
+
+    private function secret(string $variable): ?string
+    {
+        $value = ($this->env)($variable);
+
+        return is_string($value) && trim($value) !== '' ? trim($value) : null;
     }
 
     private function prompt(): ?Prompt
@@ -268,7 +390,14 @@ final class Application
         $this->output->line('  --no-color        plain output (also NO_COLOR=1); --color forces colors');
         $this->output->line('  -h, --help        help for a command; --version');
         $this->output->line();
-        $this->output->line('Authentication: GITHUB_TOKEN, GH_TOKEN or the gh CLI (`gh auth token`).');
+        $this->output->line('  --forge=<forge>   github (forks, default), gitlab, gitea or forgejo (pull mirrors)');
+        $this->output->line('  --forge-url=<url> the GitLab, Gitea or Forgejo address (GitLab default: https://gitlab.com)');
+        $this->output->line('  --source-forge=<forge>, --source-url=<url>, --source-owner=<owner>');
+        $this->output->line('                    read the originals from GitLab or another account (default: GitHub, the list owner)');
+        $this->output->line('  sync: --engine=auto|api|git, --all-branches, --two-way, --force-with-lease, --merge');
+        $this->output->line();
+        $this->output->line('Authentication: GITHUB_TOKEN, GH_TOKEN or the gh CLI (`gh auth token`);');
+        $this->output->line('GITLAB_TOKEN (target) and GITLAB_SOURCE_TOKEN (source), else `glab`; GITEA_TOKEN, FORGEJO_TOKEN.');
         $this->output->line('Exit codes: 0 success, 1 a repository failed, 2 usage, 3 authentication,');
         $this->output->line('4 rate limit, 5 GitHub unavailable, 70 internal error.');
 

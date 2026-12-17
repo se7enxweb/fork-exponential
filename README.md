@@ -124,6 +124,58 @@ the default adds warnings, `-v` adds progress and the remaining rate limit, `-vv
 (method, URL, status, time). `--log-file=<file>` appends every message as a JSON line. Headers and bodies
 are never logged, and every message is scrubbed of anything that looks like a token.
 
+## Any direction: GitHub, GitLab, Gitea, Forgejo
+
+The source (where the originals are read from) and the target (where the copies go) can each be GitHub or
+GitLab, gitlab.com or self-hosted; Gitea and Forgejo work as targets.
+
+| Source -> target | `fork` | `sync` |
+|---|---|---|
+| GitHub -> GitHub | real fork | merge-upstream after a divergence check; git engine on request |
+| GitHub -> GitLab | project imported from GitHub, pull mirroring requested | mirror update (Premium/Ultimate), else the git engine |
+| GitLab -> GitLab, same host | GitLab fork | git engine |
+| GitLab -> GitLab, other host | imported project with pull mirroring | mirror update, else the git engine |
+| GitLab -> GitHub | new repository, filled with `git push` (all branches and tags) | git engine |
+| GitHub or GitLab -> Gitea/Forgejo | pull mirror (`/repos/migrate`) | mirror update |
+
+Options: `--source-forge=github|gitlab`, `--source-url=<https address>` (GitLab, default
+`https://gitlab.com`), `--source-owner=<account or group>` (default: the list owner, `se7enxweb`);
+`--forge=github|gitlab|gitea|forgejo`, `--forge-url=<https address>`, `--target=<account or group>`.
+
+**The git engine** fetches the source and the copy into one bare repository in the cache directory and
+classifies every branch: up to date, fast-forward, copy ahead, or diverged. Only safe moves are pushed,
+always with `--force-with-lease` against the commit that was just seen, so nothing that raced in is lost:
+
+- A fast-forward is pushed to the copy; a missing branch is created; missing tags are copied.
+- A copy that is ahead is left alone, unless `--two-way` pushes it back to the source (an existing pair you
+  own, for example your GitHub copy and your GitLab copy).
+- **Diverged history is never overwritten**: the run fails for that repository and says how many commits
+  are only on each side. `--force-with-lease` replaces the copy's branch with the source's (only if the
+  copy is still where it was seen). For GitHub forks, `--merge` instead lets GitHub merge upstream in.
+- Every result says what moved: `main 1a2b3c4..5d6e7f8 (+5)`.
+
+`--engine=auto|api|git` (default `auto`: the forge's API where there is one, git otherwise and whenever
+`--two-way`, `--force-with-lease` or `--all-branches` asks for it). `--all-branches` syncs every branch of
+the source instead of the default branch. `status --engine=git` counts commits on both sides for any pair.
+
+**Tokens** stay on their own host. GitHub: `GITHUB_TOKEN`, `GH_TOKEN` or `gh auth token`. GitLab target:
+`GITLAB_TOKEN` (scope `api`, plus `write_repository` for the git engine); GitLab source: `GITLAB_SOURCE_TOKEN`;
+otherwise `glab config get token --host <host>`. Gitea: `GITEA_TOKEN`; Forgejo: `FORGEJO_TOKEN` (or
+`GITEA_TOKEN`). The git engine receives credentials through environment variables as HTTP headers scoped
+to each host, never on the command line or in a URL; it needs git 2.31 or later.
+
+```bash
+# GitHub -> self-hosted GitLab, then keep it current
+GITLAB_TOKEN=... fork-exponential fork --required --forge=gitlab --forge-url=https://git.example.com --target=exponential
+GITLAB_TOKEN=... fork-exponential sync --required --forge=gitlab --forge-url=https://git.example.com --target=exponential
+
+# GitLab -> GitHub
+fork-exponential fork --group=kernel --source-forge=gitlab --source-url=https://git.example.com --source-owner=exponential --target=my-org
+
+# Two-way re-sync of your own pair: GitHub my-org <-> GitLab my-group
+fork-exponential sync --all --source-owner=my-org --forge=gitlab --target=my-group --two-way
+```
+
 ## Examples
 
 ```bash

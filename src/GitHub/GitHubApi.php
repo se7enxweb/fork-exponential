@@ -132,6 +132,23 @@ final class GitHubApi
     }
 
     /**
+     * Creates an empty public repository in an organization, or in the user's own account when $organization is null.
+     *
+     * @return array<mixed>
+     */
+    public function createRepository(?string $organization, string $name, string $description): array
+    {
+        $response = $this->send(
+            'POST',
+            $organization === null ? '/user/repos' : '/orgs/' . rawurlencode($organization) . '/repos',
+            ['name' => $name, 'description' => $description, 'private' => false]
+        );
+        $this->assertSuccess($response, 'create repository ' . $name);
+
+        return $response->json();
+    }
+
+    /**
      * POST /repos/{owner}/{repo}/merge-upstream.
      *
      * @return array<mixed>
@@ -146,6 +163,21 @@ final class GitHubApi
         $this->assertSuccess($response, 'sync ' . $owner . '/' . $name);
 
         return $response->json();
+    }
+
+    /**
+     * The commit a branch points to, or null when the repository or branch does not exist.
+     */
+    public function branchSha(string $owner, string $name, string $branch): ?string
+    {
+        $response = $this->send('GET', sprintf('/repos/%s/%s/branches/%s', rawurlencode($owner), rawurlencode($name), rawurlencode($branch)));
+        if ($response->status() === 404) {
+            return null;
+        }
+        $this->assertSuccess($response, 'read branch ' . $branch . ' of ' . $owner . '/' . $name);
+        $sha = $response->json()['commit']['sha'] ?? null;
+
+        return is_string($sha) ? $sha : null;
     }
 
     /**

@@ -53,6 +53,17 @@ final class Repository
         );
     }
 
+    /**
+     * The same repository under another account or group.
+     */
+    public function withOwner(string $owner): self
+    {
+        $copy = clone $this;
+        $copy->owner = $owner;
+
+        return $copy;
+    }
+
     public function owner(): string
     {
         return $this->owner;
