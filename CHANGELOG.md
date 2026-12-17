@@ -3,7 +3,7 @@
 All notable changes to this project are documented here. Versions follow the tags on GitHub; a
 published version is never changed.
 
-## [Unreleased]
+## [0.4.0] - 2026-12-17
 
 - Added: any direction between GitHub and GitLab (gitlab.com or self-hosted): GitHub -> GitHub (forks),
   GitHub -> GitLab (import with pull mirroring), GitLab -> GitLab (GitLab fork on one host, mirror across
