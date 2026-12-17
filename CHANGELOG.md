@@ -3,7 +3,7 @@
 All notable changes to this project are documented here. Versions follow the tags on GitHub; a
 published version is never changed.
 
-## [Unreleased]
+## [0.3.0] - 2026-12-16
 
 - Added: concurrent reads for `fork`, `sync` and `status` through `curl_multi` (`--concurrency=<n>`, 1 to 32,
   default 8): every fork is looked up at once, and `status` fetches all comparisons at once. Writes (fork,
@@ -11,6 +11,13 @@ published version is never changed.
 - Added: GitHub answers with an ETag are kept between runs in `$XDG_CACHE_HOME/fork-exponential`
   (or `~/.cache/fork-exponential`, private permissions); the next run asks conditionally and a 304 costs no
   quota. `--no-cache` turns it off.
+- Added: `-i`/`--interactive`: pick groups from a menu when nothing is selected, and confirm before `fork` or
+  `sync` changes anything (`-y`/`--yes` skips the question).
+- Added: progress (`[3/61] se7enxweb/name`) on standard error while a run is going, in terminals only.
+- Added: colored PASS/SKIP/DRY/FAIL in terminals; `NO_COLOR` and `TERM=dumb` are respected, `--no-color` and
+  `--color` override.
+- Added: `completion bash|zsh|fish` prints a shell completion script; `list --names` and `list --groups`
+  feed it.
 
 ## [0.2.0] - 2026-12-16
 

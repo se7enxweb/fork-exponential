@@ -54,6 +54,7 @@ fork-exponential sync --required --target=my-org             # merge upstream in
 | `sync` | Syncs each fork's default branch with upstream (GitHub's merge-upstream). |
 | `status` | Shows how many commits each fork is ahead of and behind upstream. |
 | `validate` | Checks the repository list (or `--data=<file>`) against the schema. |
+| `completion <shell>` | Prints a completion script for `bash`, `zsh` or `fish`. |
 | `help [command]` | Usage. |
 
 **Selecting repositories** (`fork`, `sync`, `status`): name them (`fork-exponential fork ezfind expui ...`), or use
@@ -79,6 +80,20 @@ backoff and jitter; a `Retry-After` header (GitHub's secondary rate limit) is ho
 limit is used up the tool waits for the reset, up to `--max-wait`. Network errors are retried for reads
 only: a fork request that may have reached GitHub is never sent twice. Reads are conditional (ETag), and
 GitHub does not count a `304 Not Modified` answer against the rate limit.
+
+**Interactive use.** `-i`/`--interactive` shows a menu of groups when you did not select anything, and
+asks before `fork` or `sync` changes anything (`-y`/`--yes` skips that question, for example in a script
+that still wants the menu). In a terminal, results are colored and a progress line shows which repository
+is being worked on; `NO_COLOR=1` (see [no-color.org](https://no-color.org)), `TERM=dumb` or `--no-color`
+turn colors off, `--color` forces them.
+
+**Shell completion.**
+
+```bash
+eval "$(fork-exponential completion bash)"                         # ~/.bashrc
+eval "$(fork-exponential completion zsh)"                          # ~/.zshrc
+fork-exponential completion fish > ~/.config/fish/completions/fork-exponential.fish
+```
 
 **Speed.** Reads run concurrently: `fork`, `sync` and `status` look up every fork at once, and `status`
 fetches all comparisons at once (`--concurrency=<n>`, 1 to 32, default 8). Writes (creating a fork,

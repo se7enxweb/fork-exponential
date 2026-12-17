@@ -6,6 +6,7 @@ namespace Se7enxweb\ForkExponential;
 
 use Se7enxweb\ForkExponential\Catalog\Catalog;
 use Se7enxweb\ForkExponential\Command\Command;
+use Se7enxweb\ForkExponential\Command\CompletionCommand;
 use Se7enxweb\ForkExponential\Command\ForkCommand;
 use Se7enxweb\ForkExponential\Command\ListCommand;
 use Se7enxweb\ForkExponential\Command\StatusCommand;
@@ -14,6 +15,7 @@ use Se7enxweb\ForkExponential\Command\ValidateCommand;
 use Se7enxweb\ForkExponential\Console\Input;
 use Se7enxweb\ForkExponential\Console\Logger;
 use Se7enxweb\ForkExponential\Console\Output;
+use Se7enxweb\ForkExponential\Console\Prompt;
 use Se7enxweb\ForkExponential\Console\Redactor;
 use Se7enxweb\ForkExponential\Console\UsageException;
 use Se7enxweb\ForkExponential\GitHub\GitHubApi;
@@ -32,11 +34,11 @@ use Se7enxweb\ForkExponential\Service\TargetResolver;
 
 final class Application
 {
-    public const VERSION = '0.2.0';
+    public const VERSION = '0.3.0';
 
     private const VALUE_OPTIONS = ['target', 'group', 'exclude', 'prefix', 'suffix', 'data', 'max-wait', 'log-file', 'concurrency'];
 
-    private const GLOBAL_OPTIONS = ['data', 'max-wait', 'help', 'version', 'json', 'verbose', 'debug', 'quiet', 'log-file', 'no-cache'];
+    private const GLOBAL_OPTIONS = ['data', 'max-wait', 'help', 'version', 'json', 'verbose', 'debug', 'quiet', 'log-file', 'no-cache', 'color', 'no-color'];
 
     /** @var callable(): ?string */
     private $tokenProvider;
@@ -50,13 +52,15 @@ final class Application
      * @param callable(): ?string $tokenProvider
      * @param callable(int): void|null $sleeper waits between retries; tests pass a no-op
      * @param string|null $cacheDirectory where ETag answers are kept between runs; null keeps them in memory
+     * @param resource|null $stdin answers for --interactive; null asks the terminal, if there is one
      */
     public function __construct(
         private HttpClient $http,
         callable $tokenProvider,
         private Output $output,
         ?callable $sleeper = null,
-        private ?string $cacheDirectory = null
+        private ?string $cacheDirectory = null,
+        private $stdin = null
     ) {
         $this->tokenProvider = $tokenProvider;
         $this->sleeper = $sleeper;
@@ -99,9 +103,13 @@ final class Application
 
             return ExitCode::SUCCESS;
         }
+        $this->output->detectDecoration(
+            $input->flag('no-color') ? false : ($input->flag('color') ? true : null),
+            ['NO_COLOR' => getenv('NO_COLOR'), 'TERM' => getenv('TERM')]
+        );
         $logger = $this->logger($input);
         $dataFile = $input->option('data') ?? Catalog::defaultPath();
-        $needsToken = !in_array($name, [null, 'list', 'help', 'validate'], true) && !$input->flag('help');
+        $needsToken = !in_array($name, [null, 'list', 'help', 'validate', 'completion'], true) && !$input->flag('help');
         $token = $needsToken ? ($this->tokenProvider)() : null;
         $this->redactor->addSecret($token);
         $logger->debug(sprintf('fork-exponential %s on PHP %s, data %s, token %s', self::VERSION, PHP_VERSION, $dataFile, $token === null ? 'none' : 'present'));
@@ -195,19 +203,35 @@ final class Application
     {
         $inspector = new ForkInspector($api);
         $targets = new TargetResolver($api);
+        $prompt = $this->prompt();
         $commands = [
             new ListCommand($catalog, $this->output),
-            new ForkCommand($catalog, $api, $targets, $this->output, new ForkService($api, $inspector)),
-            new SyncCommand($catalog, $api, $targets, $this->output, new SyncService($api, $inspector)),
-            new StatusCommand($catalog, $api, $targets, $this->output, new StatusService($api, $inspector)),
+            new ForkCommand($catalog, $api, $targets, $this->output, new ForkService($api, $inspector), $prompt),
+            new SyncCommand($catalog, $api, $targets, $this->output, new SyncService($api, $inspector), $prompt),
+            new StatusCommand($catalog, $api, $targets, $this->output, new StatusService($api, $inspector), $prompt),
             new ValidateCommand($dataFile, $this->output),
         ];
         $byName = [];
+        $options = [];
         foreach ($commands as $command) {
             $byName[$command->name()] = $command;
+            $options[$command->name()] = array_values(array_unique(array_merge($command->options(), self::GLOBAL_OPTIONS)));
         }
+        $byName['completion'] = new CompletionCommand($options, $this->output);
 
         return $byName;
+    }
+
+    private function prompt(): ?Prompt
+    {
+        if ($this->stdin !== null) {
+            return new Prompt($this->output, $this->stdin);
+        }
+        if (function_exists('stream_isatty') && @stream_isatty(STDIN)) {
+            return new Prompt($this->output);
+        }
+
+        return null;
     }
 
     /**
@@ -240,6 +264,8 @@ final class Application
         $this->output->line('  --log-file=<file> append every message as a JSON line');
         $this->output->line('  --concurrency=<n> parallel reads for fork, sync and status (1-32, default 8)');
         $this->output->line('  --no-cache        do not keep GitHub answers between runs');
+        $this->output->line('  -i, --interactive pick groups and confirm before changing anything; -y, --yes skips the question');
+        $this->output->line('  --no-color        plain output (also NO_COLOR=1); --color forces colors');
         $this->output->line('  -h, --help        help for a command; --version');
         $this->output->line();
         $this->output->line('Authentication: GITHUB_TOKEN, GH_TOKEN or the gh CLI (`gh auth token`).');
