@@ -50,11 +50,12 @@ abstract class RepositoryCommand implements Command
         }
         $selection = Selection::fromInput($input);
         $interactive = $input->flag('interactive') && !$input->flag('json');
-        if ($interactive && $this->prompt === null) {
+        $prompt = $interactive ? $this->prompt : null;
+        if ($interactive && $prompt === null) {
             throw new UsageException('--interactive needs a terminal.');
         }
-        if ($interactive && $selection->isEmpty() && $this->prompt !== null) {
-            $selection = (new InteractiveSelection($this->catalog, $this->output, $this->prompt))->choose($selection);
+        if ($prompt !== null && $selection->isEmpty()) {
+            $selection = (new InteractiveSelection($this->catalog, $this->output, $prompt))->choose($selection);
         }
         $repositories = $selection->apply($this->catalog);
         if (!$this->api->hasToken() && (!$input->flag('dry-run') || !$this->worksWithoutToken())) {
@@ -70,9 +71,9 @@ abstract class RepositoryCommand implements Command
             $items[] = [$repository, $selection->forkName($repository)];
         }
 
-        if ($interactive && $this->prompt !== null && $this->writes() && !$input->flag('dry-run') && !$input->flag('yes')) {
+        if ($prompt !== null && $this->writes() && !$input->flag('dry-run') && !$input->flag('yes')) {
             $question = sprintf('%s %d repositories into %s?', ucfirst($this->name()), count($repositories), $target->login());
-            if (!$this->prompt->confirm($question)) {
+            if (!$prompt->confirm($question)) {
                 $this->output->line('Nothing done.');
 
                 return ExitCode::SUCCESS;
