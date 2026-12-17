@@ -45,6 +45,9 @@ final class ForkService
 
             return new Result($repository->fullName(), $actual, Outcome::CREATED, 'forked to ' . $actual);
         } catch (GitHubException $e) {
+            if ($e->isRateLimited()) {
+                throw $e;
+            }
             return new Result($repository->fullName(), $fork, Outcome::FAILED, $e->getMessage());
         }
     }

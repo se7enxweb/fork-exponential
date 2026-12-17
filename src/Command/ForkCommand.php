@@ -36,6 +36,11 @@ final class ForkCommand extends RepositoryCommand
         return 'fork --target=<login> ' . self::SELECTION_USAGE . ' [--default-branch-only] [--dry-run] [--json]';
     }
 
+    public function options(): array
+    {
+        return array_merge(parent::options(), ['default-branch-only']);
+    }
+
     protected function resolveTarget(string $login): Target
     {
         return $this->targets->resolve($login);

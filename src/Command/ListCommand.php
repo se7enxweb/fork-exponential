@@ -31,6 +31,11 @@ final class ListCommand implements Command
         return 'list [--group=<groups>] [--required] [--json]';
     }
 
+    public function options(): array
+    {
+        return ['group', 'required', 'json'];
+    }
+
     public function execute(Input $input): int
     {
         $groups = $input->listOption('group');

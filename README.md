@@ -86,9 +86,20 @@ sync), `DRY` (dry run) or `FAIL`, followed by a `PASS:`/`FAIL:` summary line.
 | Exit code | Meaning |
 |---|---|
 | 0 | Everything succeeded (or was skipped). |
-| 1 | At least one repository failed. |
-| 2 | Usage error (unknown option value, group or repository). |
+| 1 | At least one repository failed; the others were processed. |
+| 2 | Usage error: unknown command or option, group, repository name, or an invalid repository list. |
 | 3 | No token, or GitHub refused it. |
+| 4 | The rate limit is used up for longer than `--max-wait`. The run stops and reports what it did. |
+| 5 | GitHub could not be reached, or kept failing after the retries. |
+| 70 | Internal error: please report it. |
+
+With `--json`, standard output carries exactly one JSON document, errors included
+(`{"ok": false, "error": {"type": "usage", "message": "...", "exit_code": 2}}`).
+
+**Diagnostics.** Messages go to standard error and never mix with the results: `-q` shows errors only,
+the default adds warnings, `-v` adds progress and the remaining rate limit, `-vv` every HTTP request
+(method, URL, status, time). `--log-file=<file>` appends every message as a JSON line. Headers and bodies
+are never logged, and every message is scrubbed of anything that looks like a token.
 
 ## Examples
 
@@ -150,6 +161,11 @@ Groups: `kernel`, `extensions`, `themes` (themes and site packages), `clients` (
 
 After editing it, run `composer docs` to regenerate `docs/official-repositories.md`; CI fails when the two
 disagree.
+
+## Documentation
+
+- eZpedia article: https://ezpedia.exponential.earth/en/exp/fork-exponential
+- Exponential documentation: https://doc.exponential.earth/exponential/6/technical-manual/installation/forking-the-official-repositories
 
 ## Contributing
 

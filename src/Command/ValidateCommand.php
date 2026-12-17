@@ -33,6 +33,11 @@ final class ValidateCommand implements Command
         return 'validate [--data=<file>] [--json]';
     }
 
+    public function options(): array
+    {
+        return ['json'];
+    }
+
     public function execute(Input $input): int
     {
         $json = @file_get_contents($this->path);

@@ -115,7 +115,7 @@ final class RetryPolicy
                 'GitHub rate limit exhausted; it resets in %d seconds (more than the %d second limit, see --max-wait).',
                 $seconds,
                 $this->maxWait
-            ), $status);
+            ), $status, true);
         }
 
         return max(1, $seconds);
