@@ -252,7 +252,7 @@ final class GitHubApi
             [$requests[$i], $cached[$i]] = $this->conditional($this->buildRequest('GET', $path, null));
         }
         $this->waitForExhaustedLimit();
-        foreach ($this->http->requestMany($requests, $concurrency) as $i => $response) {
+        foreach ($this->http->requestMany(array_values($requests), $concurrency) as $i => $response) {
             if ($response instanceof HttpException) {
                 continue;
             }

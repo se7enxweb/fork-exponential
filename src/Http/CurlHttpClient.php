@@ -89,6 +89,8 @@ final class CurlHttpClient implements ConcurrentHttpClient
         }
         $id = spl_object_id($handle);
         $this->headers[$id] = [];
+        // The stub's per-option shape is stricter than curl itself (an empty CURLOPT_ENCODING means "any").
+        // @phpstan-ignore argument.type
         curl_setopt_array($handle, [
             CURLOPT_CUSTOMREQUEST => $request->method(),
             CURLOPT_RETURNTRANSFER => true,

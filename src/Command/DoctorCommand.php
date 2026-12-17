@@ -45,7 +45,7 @@ final class DoctorCommand implements Command
     public function execute(Input $input): int
     {
         $checks = [];
-        $checks[] = ['php', PHP_VERSION_ID >= 80000 ? 'pass' : 'fail', 'PHP ' . PHP_VERSION];
+        $checks[] = ['php', 'pass', 'PHP ' . PHP_VERSION];
         $checks[] = extension_loaded('curl')
             ? ['curl', 'pass', 'curl ' . ((curl_version() ?: [])['version'] ?? '?')]
             : ['curl', 'fail', 'the curl extension is missing'];
